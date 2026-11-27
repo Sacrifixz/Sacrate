@@ -3,58 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#050505">
 <title>Sacrate</title>
-<!-- Telegram Web App SDK -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<!-- TON Connect UI (единственная внешняя зависимость кроме TG SDK) -->
 <script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2/dist/tonconnect-ui.min.js" defer></script>
 <style>
 /* ============================================================
-   SACRATE — DESIGN SYSTEM
+   SACRATE PREMIUM — DESIGN SYSTEM (Linear / Notion / Raycast tier)
    ============================================================ */
 :root{
-  --bg-primary:#0a0a0a;
-  --bg-secondary:#141414;
-  --bg-card:#1a1a1a;
-  --bg-hover:#222222;
-  --accent:#6366f1;
-  --accent-hover:#4f46e5;
-  --accent-glow:rgba(99,102,241,.3);
+  --bg-primary:#050505;
+  --bg-secondary:#0f0f0f;
+  --bg-card:#161616;
+  --bg-card-hover:#1e1e1e;
+  --bg-glass:rgba(20,20,20,.75);
+  --accent:#8b5cf6;
+  --accent-secondary:#a78bfa;
+  --accent-glow:rgba(139,92,246,.4);
+  --gold:#d4af37;
+  --gold-glow:rgba(212,175,55,.3);
   --text-primary:#ffffff;
   --text-secondary:#a1a1aa;
-  --text-muted:#71717a;
-  --border:#27272a;
+  --text-muted:#6b6b75;
+  --border:#2a2a2e;
+  --border-light:#3a3a3e;
   --success:#10b981;
   --warning:#f59e0b;
   --error:#ef4444;
-  --gradient-accent:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);
-  --radius-card:18px;
-  --radius-btn:13px;
-  --radius-sm:9px;
+  --gradient-accent:linear-gradient(135deg,#8b5cf6 0%,#a78bfa 50%,#d4af37 100%);
+  --gradient-gold:linear-gradient(135deg,#d4af37 0%,#f4d03f 100%);
+  --gradient-dark:linear-gradient(180deg,#050505 0%,#0f0f0f 100%);
+  --shadow-deep:0 8px 32px rgba(0,0,0,.4);
+  --radius-card:20px;
+  --radius-btn:14px;
+  --radius-sm:10px;
   --space:16px;
   --header-h:60px;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;
-  background:var(--bg-primary);
-  color:var(--text-primary);
-  line-height:1.6;
-  min-height:100vh;
-  max-width:480px;
-  margin:0 auto;
-  overflow-x:hidden;
-  overscroll-behavior-y:none;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  background:var(--gradient-dark);background-attachment:fixed;
+  color:var(--text-primary);line-height:1.6;
+  min-height:100vh;max-width:480px;margin:0 auto;
+  overflow-x:hidden;overscroll-behavior-y:none;
 }
 button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{
   outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm);
 }
 svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 svg.ic.sm{width:18px;height:18px}
-svg.ic.lg{width:32px;height:32px}
+svg.ic.xs{width:14px;height:14px}
 
 /* ---------- Animations ---------- */
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -68,116 +72,190 @@ svg.ic.lg{width:32px;height:32px}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes wave{0%,100%{height:20%}50%{height:100%}}
 @keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes ringPulse{0%{box-shadow:0 0 0 0 var(--accent-glow)}70%{box-shadow:0 0 0 22px rgba(99,102,241,0)}100%{box-shadow:0 0 0 0 rgba(99,102,241,0)}}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 var(--accent-glow)}70%{box-shadow:0 0 0 22px rgba(139,92,246,0)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
+@keyframes letterIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes logoAssemble{from{opacity:0;transform:scale(.5) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes pieceFly{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.4)}to{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+@keyframes progressFill{from{width:0}to{width:100%}}
+@keyframes menuItemIn{to{opacity:1;transform:translateX(0)}}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* ---------- Header ---------- */
-.header{
-  position:fixed;top:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:480px;height:var(--header-h);z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 var(--space);
-  background:var(--bg-primary);
-  border-bottom:1px solid transparent;
-  transition:background .3s,border-color .3s,backdrop-filter .3s;
-  animation:fadeInDown .5s ease-out;
+/* ---------- Gradient text ---------- */
+.grad-text{
+  background:var(--gradient-accent);background-size:200% 200%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:gradMove 6s ease infinite;
 }
-.header.scrolled{
-  background:rgba(10,10,10,.72);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-  border-bottom-color:var(--border);
+.gold-text{
+  background:var(--gradient-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
-.header .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.5px}
-.logo-badge{
-  width:36px;height:36px;border-radius:11px;background:var(--gradient-accent);
+
+/* ---------- Photo backgrounds (затемнение ::after) ---------- */
+.photo-bg{position:relative;overflow:hidden}
+.photo-bg .ph{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.photo-bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:1}
+.photo-bg>*{position:relative;z-index:2}
+.photo-bg .ph{z-index:0}
+/* fallback-градиент, если фото не загрузилось */
+.ph-fallback{background:
+  radial-gradient(ellipse 80% 60% at 20% 10%,rgba(139,92,246,.28),transparent 60%),
+  radial-gradient(ellipse 70% 50% at 85% 90%,rgba(212,175,55,.16),transparent 60%),
+  var(--gradient-dark)!important}
+
+/* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+.splash{
+  position:fixed;inset:0;z-index:1000;max-width:480px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .5s ease;
+}
+.splash.hide{opacity:0;pointer-events:none}
+.splash-logo-wrap{position:relative;width:120px;height:120px}
+.splash-logo{
+  width:120px;height:120px;border-radius:32px;object-fit:cover;
+  box-shadow:0 0 60px var(--accent-glow),var(--shadow-deep);
+  animation:logoAssemble 1.1s cubic-bezier(.34,1.56,.64,1) both;
+}
+.splash-logo-fallback{
+  width:120px;height:120px;border-radius:32px;background:var(--gradient-accent);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 16px var(--accent-glow);
+  box-shadow:0 0 60px var(--accent-glow);animation:logoAssemble 1.1s cubic-bezier(.34,1.56,.64,1) both;
 }
-.logo-badge svg{width:22px;height:22px}
+.splash-logo-fallback svg{width:64px;height:64px}
+/* летящие частицы вокруг логотипа */
+.splash-piece{position:absolute;width:14px;height:14px;border-radius:5px;animation:pieceFly 1s ease-out both}
+.splash-piece.p1{--fx:-90px;--fy:-70px;--fr:-120deg;top:-8px;left:-8px;background:var(--accent);animation-delay:.15s}
+.splash-piece.p2{--fx:100px;--fy:-60px;--fr:140deg;top:-6px;right:-10px;background:var(--gold);animation-delay:.3s}
+.splash-piece.p3{--fx:-80px;--fy:90px;--fr:100deg;bottom:-8px;left:-6px;background:var(--accent-secondary);animation-delay:.45s}
+.splash-piece.p4{--fx:90px;--fy:80px;--fr:-140deg;bottom:-6px;right:-8px;background:var(--gold);animation-delay:.6s}
+.splash-title{display:flex;font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:10px}
+.splash-title span{opacity:0;animation:letterIn .5s ease forwards}
+.splash-sub{font-size:13px;color:var(--text-secondary);letter-spacing:2px;text-transform:uppercase;opacity:0;animation:fadeIn .8s ease 1.3s forwards}
+.splash-progress{position:absolute;bottom:64px;left:15%;right:15%;height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.splash-progress i{display:block;height:100%;background:var(--gradient-accent);background-size:200% 200%;border-radius:99px;animation:progressFill 2s ease-out forwards,gradMove 2s linear infinite}
+
+/* ============================================================
+   ONBOARDING
+   ============================================================ */
+.onboard{
+  position:fixed;inset:0;z-index:900;max-width:480px;margin:0 auto;
+  display:none;flex-direction:column;justify-content:center;padding:32px 24px;gap:14px;
+}
+.onboard.on{display:flex;animation:fadeIn .5s ease}
+.onboard h1{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.2;animation:fadeInUp .6s ease .1s backwards}
+.onboard .ob-sub{font-size:15px;color:var(--text-secondary);animation:fadeInUp .6s ease .2s backwards}
+.ob-cards{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.ob-card{
+  display:flex;align-items:center;gap:14px;padding:16px;
+  background:var(--bg-glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-deep);
+  animation:fadeInUp .6s ease backwards;
+}
+.ob-card:nth-child(1){animation-delay:.3s}.ob-card:nth-child(2){animation-delay:.4s}.ob-card:nth-child(3){animation-delay:.5s}
+.ob-icon{width:44px;height:44px;border-radius:13px;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);display:flex;align-items:center;justify-content:center;color:var(--accent-secondary);flex-shrink:0}
+.ob-card b{font-size:15px;display:block}
+.ob-card small{font-size:12px;color:var(--text-muted)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;border-radius:var(--radius-btn);font-size:14px;font-weight:600;
+  transition:transform .15s,box-shadow .25s,background .2s,opacity .2s,border-color .2s;user-select:none;
+}
+.btn:hover{transform:scale(1.02)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--gradient-accent);background-size:200% 200%;color:#fff;animation:gradMove 6s ease infinite}
+.btn-primary:hover{box-shadow:0 6px 28px var(--accent-glow)}
+.btn-gold{background:var(--gradient-gold);color:#1a1405}
+.btn-gold:hover{box-shadow:0 6px 28px var(--gold-glow)}
+.btn-ghost{background:transparent;border:1px solid var(--border-light);color:var(--text-secondary)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text-primary)}
+.btn-block{width:100%}
+.btn-lg{padding:16px 24px;font-size:16px;border-radius:16px}
+.btn-lg:hover{transform:scale(1.05)}
+.btn-sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn[disabled]{opacity:.5;pointer-events:none}
 .icon-btn{
   width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
   color:var(--text-secondary);transition:background .2s,color .2s,transform .15s;
 }
-.icon-btn:hover{background:var(--bg-hover);color:var(--text-primary)}
+.icon-btn:hover{background:var(--bg-card-hover);color:var(--text-primary)}
 .icon-btn:active{transform:scale(.92)}
 
+/* ============================================================
+   HEADER + BREADCRUMBS
+   ============================================================ */
+.header{
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;height:var(--header-h);z-index:50;
+  display:flex;align-items:center;justify-content:space-between;padding:0 var(--space);
+  background:transparent;border-bottom:1px solid transparent;
+  transition:background .3s,border-color .3s;animation:fadeInDown .5s ease-out;
+}
+.header.scrolled{
+  background:rgba(5,5,5,.8);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-bottom-color:var(--border);
+}
+.user-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--border-light)}
+.user-avatar-fallback{width:36px;height:36px;border-radius:50%;background:var(--bg-card);border:2px solid var(--border-light);display:flex;align-items:center;justify-content:center;color:var(--text-muted)}
+.user-avatar-fallback svg{width:18px;height:18px}
+.header-title{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.crumbs{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);
+  padding:10px 0 2px;animation:fadeIn .4s ease;
+}
+.crumbs button{font-size:12px;color:var(--text-muted);transition:color .2s;padding:2px}
+.crumbs button:hover{color:var(--accent-secondary)}
+.crumbs .sep{opacity:.5}
+.crumbs .current{color:var(--text-secondary);font-weight:600}
+
 /* ---------- Layout ---------- */
-.main{padding:calc(var(--header-h) + 16px) var(--space) 100px}
+.main{padding:calc(var(--header-h) + 8px) var(--space) 110px}
+.view{display:none}
+.view.active{display:block;animation:fadeIn .35s ease}
 .section-title{font-size:15px;font-weight:700;letter-spacing:-.3px;margin:24px 0 12px;color:var(--text-secondary)}
+.hero{margin:8px 0 18px;animation:fadeInUp .6s ease-out}
+.hero h1{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1.25}
+.hero p{font-size:13px;color:var(--text-muted);margin-top:4px}
+
+/* ---------- Glass card ---------- */
+.glass{
+  background:var(--bg-glass);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-deep);
+}
 
 /* ---------- Subscription card ---------- */
-.sub-card{
-  position:relative;background:var(--bg-card);border:1px solid var(--border);
-  border-radius:var(--radius-card);padding:18px;overflow:hidden;
-  animation:fadeInUp .6s ease-out;
-}
-.sub-card::before{ /* gradient shimmer strip */
-  content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-accent);
-}
-.sub-card::after{
-  content:"";position:absolute;top:0;left:0;width:60%;height:3px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
-  animation:shimmer 2.4s infinite;
-}
+.sub-card{position:relative;padding:18px;overflow:hidden;animation:fadeInUp .6s ease-out}
+.sub-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-accent);background-size:200% 200%;animation:gradMove 4s ease infinite}
+.sub-card::after{content:"";position:absolute;top:0;left:0;width:60%;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:shimmer 2.4s infinite}
 .sub-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.plan-badge{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-  font-size:13px;font-weight:700;letter-spacing:.2px;
-}
-.plan-badge.free{background:var(--bg-hover);color:var(--text-secondary);border:1px solid var(--border)}
-.plan-badge.plus{
-  background:var(--gradient-accent);background-size:200% 200%;color:#fff;
-  animation:pulse 2.5s infinite,gradMove 4s ease infinite;
-  box-shadow:0 2px 14px var(--accent-glow);
-}
+.plan-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:700}
+.plan-badge.free{background:var(--bg-card-hover);color:var(--text-secondary);border:1px solid var(--border-light)}
+.plan-badge.plus{background:var(--gradient-gold);color:#1a1405;animation:pulse 2.5s infinite;box-shadow:0 2px 18px var(--gold-glow)}
 .usage-text{font-size:13px;color:var(--text-muted);margin-top:10px}
-.usage-bar{height:6px;background:var(--bg-hover);border-radius:99px;margin-top:8px;overflow:hidden}
-.usage-fill{height:100%;background:var(--gradient-accent);border-radius:99px;transition:width .5s ease}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 18px;border-radius:var(--radius-btn);font-size:14px;font-weight:600;
-  transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;
-  user-select:none;
-}
-.btn:hover{transform:scale(1.02)}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--gradient-accent);color:#fff}
-.btn-primary:hover{box-shadow:0 6px 24px var(--accent-glow)}
-.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text-secondary)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--text-primary)}
-.btn-block{width:100%}
-.btn[disabled]{opacity:.5;pointer-events:none}
-.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.usage-bar{height:6px;background:var(--bg-card-hover);border-radius:99px;margin-top:8px;overflow:hidden}
+.usage-fill{height:100%;background:var(--gradient-accent);background-size:200% 200%;border-radius:99px;transition:width .5s ease;animation:gradMove 4s ease infinite}
 
-/* ---------- Tabs ---------- */
-.tabs{
-  position:relative;display:flex;background:var(--bg-secondary);border:1px solid var(--border);
-  border-radius:14px;padding:4px;margin-top:20px;animation:fadeInUp .6s ease-out .1s backwards;
-}
-.tab-indicator{
-  position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);
-  background:var(--bg-card);border:1px solid var(--border);border-radius:11px;
-  transition:transform .3s cubic-bezier(.4,0,.2,1);
-}
+/* ---------- Tabs (3 режима) ---------- */
+.tabs{position:relative;display:flex;background:var(--bg-glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:15px;padding:4px;margin-top:20px;animation:fadeInUp .6s ease-out .1s backwards}
+.tab-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--bg-card-hover);border:1px solid var(--border-light);border-radius:12px;transition:transform .3s cubic-bezier(.4,0,.2,1)}
 .tabs[data-active="voice"] .tab-indicator{transform:translateX(100%)}
-.tab{
-  position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 8px;font-size:14px;font-weight:600;color:var(--text-muted);border-radius:11px;
-  transition:color .25s;
-}
+.tabs[data-active="chat"] .tab-indicator{transform:translateX(200%)}
+.tab{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 4px;font-size:13px;font-weight:600;color:var(--text-muted);border-radius:12px;transition:color .25s;white-space:nowrap}
 .tab.active{color:var(--text-primary)}
-.tab .lock-mini{width:14px;height:14px;color:var(--warning)}
+.tab .lock-mini{width:13px;height:13px;color:var(--gold)}
 
 /* ---------- Panels ---------- */
 .panel{display:none;animation:fadeIn .35s ease}
 .panel.active{display:block}
-.input-card{
-  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);
-  padding:16px;margin-top:16px;animation:fadeInUp .5s ease-out;
-}
+.input-card{padding:16px;margin-top:16px;animation:fadeInUp .5s ease-out}
 textarea{
   width:100%;min-height:110px;resize:vertical;background:var(--bg-secondary);
-  border:1px solid var(--border);border-radius:12px;padding:14px;
+  border:1px solid var(--border);border-radius:13px;padding:14px;
   color:var(--text-primary);font-family:inherit;font-size:16px;line-height:1.5;
   transition:border-color .2s,box-shadow .2s;
 }
@@ -188,201 +266,226 @@ textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(
 /* ---------- Tone grid ---------- */
 .tone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tone-card{
-  position:relative;background:var(--bg-card);border:1px solid var(--border);
-  border-radius:16px;padding:14px;text-align:left;
-  transition:transform .2s,border-color .2s,box-shadow .2s;
-  animation:fadeInUp .5s ease-out backwards;
+  position:relative;background:var(--bg-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:16px;padding:14px;text-align:left;
+  transition:transform .2s,border-color .2s,box-shadow .2s;animation:fadeInUp .5s ease-out backwards;
 }
 .tone-card:nth-child(1){animation-delay:.05s}.tone-card:nth-child(2){animation-delay:.1s}
 .tone-card:nth-child(3){animation-delay:.15s}.tone-card:nth-child(4){animation-delay:.2s}
 .tone-card:nth-child(5){animation-delay:.25s}.tone-card:nth-child(6){animation-delay:.3s}
-.tone-card:hover{transform:translateY(-5px);border-color:var(--accent)}
-.tone-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);background:var(--bg-hover)}
-.tone-card .t-icon{color:var(--accent);margin-bottom:8px}
+.tone-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 8px 24px rgba(139,92,246,.15)}
+.tone-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);background:var(--bg-card-hover)}
+.tone-card .t-icon{color:var(--accent-secondary);margin-bottom:8px}
 .tone-card .t-name{font-size:14px;font-weight:700}
 .tone-card .t-desc{font-size:12px;color:var(--text-muted);line-height:1.4;margin-top:2px}
 .tone-card.locked{opacity:.5}
-.tone-card.locked:hover{transform:none;border-color:var(--border)}
-.tone-lock{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--warning)}
+.tone-card.locked:hover{transform:none;border-color:var(--border);box-shadow:none}
+.tone-lock{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--gold)}
 .tone-check{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--success);display:none}
 .tone-card.selected .tone-check{display:block}
 
-/* ---------- Voice mode ---------- */
+/* ---------- Voice ---------- */
 .voice-zone{display:flex;flex-direction:column;align-items:center;padding:28px 16px;gap:18px}
-.rec-btn{
-  width:96px;height:96px;border-radius:50%;background:var(--gradient-accent);
-  display:flex;align-items:center;justify-content:center;color:#fff;
-  animation:ringPulse 2s infinite;transition:transform .15s;
-}
+.rec-btn{width:96px;height:96px;border-radius:50%;background:var(--gradient-accent);background-size:200% 200%;display:flex;align-items:center;justify-content:center;color:#fff;animation:ringPulse 2s infinite,gradMove 5s ease infinite;transition:transform .15s}
 .rec-btn:active{transform:scale(.94)}
 .rec-btn.recording{background:linear-gradient(135deg,#ef4444,#f97316);animation:none}
 .rec-btn svg{width:38px;height:38px}
 .waveform{display:none;align-items:center;gap:4px;height:44px}
 .waveform.on{display:flex}
-.waveform span{width:4px;border-radius:99px;background:var(--accent);animation:wave 1s ease-in-out infinite}
+.waveform span{width:4px;border-radius:99px;background:var(--accent-secondary);animation:wave 1s ease-in-out infinite}
 .waveform span:nth-child(2){animation-delay:.1s}.waveform span:nth-child(3){animation-delay:.2s}
 .waveform span:nth-child(4){animation-delay:.3s}.waveform span:nth-child(5){animation-delay:.4s}
 .waveform span:nth-child(6){animation-delay:.5s}.waveform span:nth-child(7){animation-delay:.6s}
 .rec-hint{font-size:13px;color:var(--text-muted);text-align:center}
 .rec-timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;display:none}
 .rec-timer.on{display:block}
-.transcript-card{
-  background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;
-  padding:14px;font-size:14px;color:var(--text-secondary);margin-top:12px;animation:fadeInUp .4s ease;
-}
+.transcript-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:14px;color:var(--text-secondary);margin-top:12px;animation:fadeInUp .4s ease}
 .transcript-card .label{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px;margin-bottom:6px}
 audio{width:100%;height:40px;margin-top:10px;border-radius:10px}
 
+/* ============================================================
+   AI ASSISTANT CHAT
+   ============================================================ */
+.chat-wrap{display:flex;flex-direction:column;margin-top:16px;height:calc(100vh - var(--header-h) - 220px);min-height:340px}
+.chat-list{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.chat-msg{max-width:82%;padding:11px 14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;animation:fadeInUp .35s ease}
+.chat-msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-radius:16px 16px 4px 16px;box-shadow:0 4px 16px rgba(139,92,246,.25)}
+.chat-msg.bot{align-self:flex-start;background:var(--bg-card-hover);border:1px solid var(--border);color:var(--text-primary);border-radius:16px 16px 16px 4px}
+.chat-msg.bot .msg-head{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--accent-secondary);font-weight:700;margin-bottom:4px}
+.chat-typing{display:inline-flex;gap:4px;padding:4px 2px}
+.chat-typing i{width:6px;height:6px;border-radius:50%;background:var(--text-muted);animation:typingDot 1.2s infinite}
+.chat-typing i:nth-child(2){animation-delay:.15s}.chat-typing i:nth-child(3){animation-delay:.3s}
+.chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.chat-input-row input{
+  flex:1;background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;
+  padding:12px 14px;color:var(--text-primary);font-family:inherit;font-size:15px;
+  transition:border-color .2s,box-shadow .2s;min-width:0;
+}
+.chat-input-row input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.chat-send{width:46px;height:46px;border-radius:12px;background:var(--gradient-accent);background-size:200% 200%;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s,box-shadow .2s;animation:gradMove 6s ease infinite}
+.chat-send:hover{transform:scale(1.05);box-shadow:0 4px 20px var(--accent-glow)}
+.chat-send:active{transform:scale(.95)}
+.chat-empty{text-align:center;color:var(--text-muted);font-size:13px;padding:30px 16px;margin:auto}
+.chat-empty svg{width:36px;height:36px;color:var(--accent-secondary);margin-bottom:10px;animation:bounce 2.5s infinite}
+.chat-suggest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chat-suggest button{font-size:12px;padding:8px 12px;border-radius:99px;border:1px solid var(--border-light);color:var(--text-secondary);transition:border-color .2s,color .2s}
+.chat-suggest button:hover{border-color:var(--accent);color:var(--text-primary)}
+
 /* ---------- Results ---------- */
 .results{margin-top:24px}
-.result-card{
-  background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
-  padding:16px;margin-bottom:12px;animation:fadeInUp .5s ease-out backwards;
-}
+.result-card{padding:16px;margin-bottom:12px;animation:fadeInUp .5s ease-out backwards}
 .result-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.result-num{
-  width:26px;height:26px;border-radius:8px;background:var(--gradient-accent);
-  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;
-}
-.result-text{font-size:15px;line-height:1.6;color:var(--text-primary);white-space:pre-wrap;word-break:break-word}
+.result-num{width:26px;height:26px;border-radius:8px;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.result-text{font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .result-actions{display:flex;gap:8px;margin-top:12px}
 .skeleton{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;overflow:hidden;position:relative}
-.skeleton .sk-line{height:12px;border-radius:6px;background:var(--bg-hover);margin-bottom:10px}
+.skeleton .sk-line{height:12px;border-radius:6px;background:var(--bg-card-hover);margin-bottom:10px}
 .skeleton .sk-line.short{width:60%}
 .skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);animation:shimmer 1.4s infinite}
 .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 
-/* ---------- Burger menu ---------- */
-.overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;
-  opacity:0;pointer-events:none;transition:opacity .3s;
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+/* ============================================================
+   FEATURES PAGE
+   ============================================================ */
+.features-hero{border-radius:var(--radius-card);padding:34px 20px;margin-bottom:16px;border:1px solid var(--border);animation:fadeInUp .5s ease}
+.features-hero h1{font-size:26px;font-weight:800;letter-spacing:-.8px}
+.features-hero p{font-size:13px;color:var(--text-secondary);margin-top:6px}
+.feature-card{
+  display:flex;gap:14px;padding:16px;margin-bottom:12px;
+  transition:transform .2s,border-color .2s,box-shadow .2s;animation:fadeInUp .5s ease-out backwards;
 }
+.feature-card:nth-child(1){animation-delay:.05s}.feature-card:nth-child(2){animation-delay:.15s}
+.feature-card:nth-child(3){animation-delay:.25s}.feature-card:nth-child(4){animation-delay:.35s}
+.feature-card:nth-child(5){animation-delay:.45s}.feature-card:nth-child(6){animation-delay:.55s}
+.feature-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 30px rgba(139,92,246,.18)}
+.f-icon{width:46px;height:46px;border-radius:14px;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.3);display:flex;align-items:center;justify-content:center;color:var(--accent-secondary);flex-shrink:0}
+.f-icon.gold{background:rgba(212,175,55,.12);border-color:rgba(212,175,55,.35);color:var(--gold)}
+.feature-card b{font-size:15px;display:block;margin-bottom:2px}
+.feature-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+.faq-item{margin-bottom:10px;overflow:hidden;animation:fadeInUp .5s ease backwards}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  padding:16px;font-size:14px;font-weight:700;text-align:left;
+}
+.faq-q svg{transition:transform .3s;color:var(--text-muted);flex-shrink:0}
+.faq-item.open .faq-q svg{transform:rotate(180deg);color:var(--accent-secondary)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a-inner{padding:0 16px 16px;font-size:13px;color:var(--text-secondary);line-height:1.6}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-card{padding:34px 22px;text-align:center;animation:fadeInUp .5s ease}
+.contact-card h1{font-size:26px;font-weight:800;letter-spacing:-.8px}
+.contact-card p{font-size:14px;color:var(--text-secondary);margin:8px 0 22px}
+.contact-btn{
+  display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:16px;
+  background:var(--gradient-accent);background-size:200% 200%;color:#fff;font-size:16px;font-weight:700;
+  text-decoration:none;transition:transform .2s,box-shadow .25s;animation:gradMove 6s ease infinite;
+}
+.contact-btn:hover{transform:scale(1.05);box-shadow:0 8px 32px var(--accent-glow)}
+.contact-btn:active{transform:scale(.98)}
+
+/* ---------- Burger drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .overlay.on{opacity:1;pointer-events:auto}
 .drawer{
   position:fixed;top:0;right:0;bottom:0;width:80%;max-width:320px;z-index:100;
-  background:rgba(26,26,26,.92);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-  border-left:1px solid var(--border);
-  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  background:rgba(20,20,20,.92);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-left:1px solid var(--border);transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
   display:flex;flex-direction:column;padding:20px 16px;
 }
 .drawer.on{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.drawer-title{font-weight:800;font-size:17px;letter-spacing:-.4px}
+.drawer-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.4px}
+.drawer-brand img{width:32px;height:32px;border-radius:10px;object-fit:cover}
 .menu-item{
   display:flex;align-items:center;gap:14px;padding:14px 12px;border-radius:12px;
   font-size:15px;font-weight:500;color:var(--text-secondary);width:100%;text-align:left;
-  transition:background .2s,color .2s;
-  opacity:0;transform:translateX(24px);
+  transition:background .2s,color .2s;opacity:0;transform:translateX(24px);
 }
 .drawer.on .menu-item{animation:menuItemIn .4s ease forwards}
-.drawer.on .menu-item:nth-child(1){animation-delay:.08s}
-.drawer.on .menu-item:nth-child(2){animation-delay:.14s}
-.drawer.on .menu-item:nth-child(3){animation-delay:.2s}
-.drawer.on .menu-item:nth-child(4){animation-delay:.26s}
-.drawer.on .menu-item:nth-child(5){animation-delay:.32s}
-.drawer.on .menu-item:nth-child(6){animation-delay:.38s}
-@keyframes menuItemIn{to{opacity:1;transform:translateX(0)}}
-.menu-item:hover{background:var(--bg-hover);color:var(--text-primary)}
-.menu-item svg{color:var(--accent)}
+.drawer.on .menu-item:nth-child(1){animation-delay:.05s}
+.drawer.on .menu-item:nth-child(2){animation-delay:.1s}
+.drawer.on .menu-item:nth-child(3){animation-delay:.15s}
+.drawer.on .menu-item:nth-child(4){animation-delay:.2s}
+.drawer.on .menu-item:nth-child(5){animation-delay:.25s}
+.drawer.on .menu-item:nth-child(6){animation-delay:.3s}
+.drawer.on .menu-item:nth-child(7){animation-delay:.35s}
+.menu-item:hover{background:var(--bg-card-hover);color:var(--text-primary)}
+.menu-item svg{color:var(--accent-secondary)}
 .drawer-foot{margin-top:auto;font-size:12px;color:var(--text-muted);text-align:center}
 
-/* ---------- Modal ---------- */
-.modal-wrap{
-  position:fixed;inset:0;z-index:110;display:none;align-items:flex-end;justify-content:center;
-  background:rgba(0,0,0,.65);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-}
+/* ---------- Subscription modal ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:110;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.65);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .modal-wrap.on{display:flex;animation:fadeIn .25s ease}
 .modal{
   width:100%;max-width:480px;max-height:88vh;overflow-y:auto;
-  background:var(--bg-card);border:1px solid var(--border);border-bottom:none;
-  border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));
-  animation:slideUp .4s cubic-bezier(.4,0,.2,1);
+  background:var(--bg-glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--border);border-bottom:none;border-radius:24px 24px 0 0;
+  padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:slideUp .4s cubic-bezier(.4,0,.2,1);
 }
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.modal-title{font-size:19px;font-weight:800;letter-spacing:-.5px}
+.modal-title{font-size:20px;font-weight:800;letter-spacing:-.5px}
 .modal-close{transition:transform .3s}
 .modal-close:hover{transform:rotate(90deg)}
 .modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:16px}
 .pay-option{
   display:flex;align-items:center;gap:12px;width:100%;text-align:left;
   background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;
-  padding:14px;margin-bottom:10px;position:relative;
-  transition:border-color .2s,transform .15s,box-shadow .2s;
+  padding:14px;margin-bottom:10px;position:relative;transition:border-color .2s,transform .15s,box-shadow .2s;
 }
 .pay-option:hover{border-color:var(--accent);transform:scale(1.01)}
 .pay-option.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-.pay-icon{width:38px;height:38px;border-radius:11px;background:var(--bg-hover);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.pay-icon img,.pay-icon svg{width:24px;height:24px}
+.pay-icon{width:38px;height:38px;border-radius:11px;background:var(--bg-card-hover);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pay-icon svg{width:24px;height:24px}
 .pay-info{flex:1;min-width:0}
 .pay-name{font-size:14px;font-weight:700}
 .pay-price{font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:5px}
-.pay-price svg{width:14px;height:14px}
-.popular-tag{
-  position:absolute;top:-8px;right:12px;font-size:10px;font-weight:800;letter-spacing:.5px;
-  background:var(--gradient-accent);color:#fff;padding:3px 9px;border-radius:99px;text-transform:uppercase;
-}
+.popular-tag{position:absolute;top:-8px;right:12px;font-size:10px;font-weight:800;letter-spacing:.5px;background:var(--gradient-gold);color:#1a1405;padding:3px 9px;border-radius:99px;text-transform:uppercase}
 .modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 
-/* ---------- Views (profile / history / settings / help) ---------- */
-.view{display:none}
-.view.active{display:block;animation:fadeIn .3s ease}
-.list-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+/* ---------- Profile / settings lists ---------- */
+.list-card{padding:16px;margin-bottom:12px}
 .kv{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:14px;border-bottom:1px solid var(--border)}
 .kv:last-child{border-bottom:none}
 .kv .k{color:var(--text-muted)}
 .kv .v{font-weight:600}
-.history-item{cursor:pointer;transition:border-color .2s}
-.history-item:hover{border-color:var(--accent)}
-.history-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted);margin-bottom:6px}
-.history-input{font-size:14px;color:var(--text-secondary);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.switch{position:relative;width:46px;height:26px;background:var(--bg-hover);border:1px solid var(--border);border-radius:99px;transition:background .25s;flex-shrink:0}
+.switch{position:relative;width:46px;height:26px;background:var(--bg-card-hover);border:1px solid var(--border-light);border-radius:99px;transition:background .25s;flex-shrink:0}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--text-secondary);transition:transform .25s,background .25s}
 .switch.on{background:var(--accent)}
 .switch.on::after{transform:translateX(20px);background:#fff}
 .seg{display:flex;background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
 .seg button{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text-muted)}
-.seg button.active{background:var(--bg-card);color:var(--text-primary)}
-.back-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.back-row h2{font-size:20px;font-weight:800;letter-spacing:-.5px}
-.empty-state{text-align:center;padding:40px 16px;color:var(--text-muted);font-size:14px}
-.empty-state svg{width:40px;height:40px;margin-bottom:12px;opacity:.4;animation:bounce 2.5s infinite}
-.faq-q{font-size:14px;font-weight:700;margin-bottom:4px}
-.faq-a{font-size:13px;color:var(--text-secondary)}
+.seg button.active{background:var(--bg-card-hover);color:var(--text-primary)}
+.back-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back-row h2{font-size:22px;font-weight:800;letter-spacing:-.6px}
 
 /* ---------- Toast ---------- */
 .toast-zone{position:fixed;bottom:24px;left:0;right:0;z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
 .toast{
   display:flex;align-items:center;gap:10px;max-width:400px;
-  background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
-  padding:12px 16px;font-size:14px;font-weight:500;
-  box-shadow:0 8px 32px rgba(0,0,0,.5);
-  animation:slideUp .35s cubic-bezier(.4,0,.2,1);
+  background:var(--bg-glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--border-light);border-radius:14px;padding:12px 16px;
+  font-size:14px;font-weight:500;box-shadow:var(--shadow-deep);animation:slideUp .35s cubic-bezier(.4,0,.2,1);
 }
 .toast.hide{opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
 .toast.success svg{color:var(--success)}
 .toast.error svg{color:var(--error)}
-.toast.info svg{color:var(--accent)}
-
-/* ---------- Gradient text ---------- */
-.grad-text{
-  background:var(--gradient-accent);background-size:200% 200%;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:gradMove 5s ease infinite;
-}
-.hero{margin:6px 0 18px;animation:fadeInUp .6s ease-out}
-.hero h1{font-size:24px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
-.hero p{font-size:13px;color:var(--text-muted);margin-top:4px}
+.toast.info svg{color:var(--accent-secondary)}
 </style>
 </head>
 <body>
 
 <!-- ============================================================
-     SVG SPRITE — все иконки нарисованы вручную (24x24, stroke 2)
-     Звезда Stars — точный вектор с fragment.com (градиент FFD951→FFB222)
-     Gram — официальный вектор с ton.org/media (ромб #30A1F5 + звезда)
+     SVG SPRITE —手绘 иконки + реальные векторы валют
+     Stars: точный путь с fragment.com | Gram: ton.org/media
      ============================================================ -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
@@ -393,12 +496,10 @@ audio{width:100%;height:40px;margin-top:10px;border-radius:10px}
       <stop stop-color="#E58F0D" offset="0%"/><stop stop-color="#EB7915" offset="100%"/>
     </linearGradient>
   </defs>
-
   <symbol id="logo-sa" viewBox="0 0 24 24">
     <path d="M9.5 7.5c-.8-1-2.2-1.4-3.5-1C4.6 7 4 8.2 4.4 9.3c.3.9 1.2 1.4 2.6 1.8 1.5.4 2.5 1 2.8 2 .4 1.3-.4 2.6-1.9 3-1.4.4-2.9-.1-3.7-1.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
     <path d="M13 16.5 16.2 7l3.3 9.5M14.2 13.5h4.1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-
   <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -425,128 +526,135 @@ audio{width:100%;height:40px;margin-top:10px;border-radius:10px}
   <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-2.8 2.3-2.8 4"/><circle cx="12" cy="17.5" r=".5" fill="currentColor"/></symbol>
   <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></symbol>
   <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8zM5 3l.7 1.8L7.5 5.5l-1.8.7L5 8l-.7-1.8L2.5 5.5l1.8-.7z"/></symbol>
-  <symbol id="icon-voice" viewBox="0 0 24 24"><path d="M3 10v4M7 7v10M11 4v16M15 7v10M19 10v4M23 11v2" stroke-width="2"/></symbol>
+  <symbol id="icon-voice" viewBox="0 0 24 24"><path d="M3 10v4M7 7v10M11 4v16M15 7v10M19 10v4M23 11v2"/></symbol>
   <symbol id="icon-text" viewBox="0 0 24 24"><path d="M4 7V5h10v2M9 5v14M7 19h4M15 12v-1.5h6V12M18 10.5V19M16.5 19h3"/></symbol>
   <symbol id="icon-translate" viewBox="0 0 24 24"><path d="M3 5h8M7 3v2M5 5c0 3 2.5 5.5 5 6.5M9 5c-.5 3-3 5.8-6 7"/><path d="M13 21l4-9 4 9M14.3 18h5.4"/></symbol>
   <symbol id="icon-summarize" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h7M9 16h7M9 8h3"/></symbol>
   <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
   <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></symbol>
-
+  <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-.9.35-.85 1.65.07 1.93l4.6 1.4 1.75 5.3c.27.8 1.3.97 1.8.3l2.4-3.1 4.7 3.45c.7.5 1.7.1 1.85-.75l2.6-14.3c.17-.95-.75-1.73-1.67-1.43zM7.5 15l10-8.5-7.5 9.5-.3 3.2"/></symbol>
   <!-- Реальная звезда Telegram Stars (вектор fragment.com) -->
   <symbol id="currency-star" viewBox="0 0 20 20">
     <path d="M 6.67 5.74 L 8.88 1.32 C 9.13 0.81 9.74 0.6 10.25 0.86 C 10.45 0.96 10.61 1.13 10.71 1.33 L 12.79 5.59 C 12.96 5.93 13.29 6.17 13.67 6.22 L 18.03 6.74 C 18.62 6.82 19.05 7.36 18.98 7.96 C 18.95 8.2 18.84 8.43 18.66 8.61 L 15.21 12.03 C 15.07 12.16 15.01 12.36 15.03 12.56 L 15.6 17.17 C 15.69 17.83 15.22 18.44 14.57 18.52 C 14.32 18.55 14.07 18.5 13.85 18.38 L 10.21 16.38 C 9.95 16.24 9.63 16.23 9.36 16.37 L 5.59 18.32 C 5.06 18.59 4.41 18.38 4.14 17.84 C 4.03 17.64 4 17.41 4.03 17.19 L 4.33 15.07 C 4.48 14.03 5.12 13.14 6.04 12.66 L 10.23 10.51 C 10.34 10.45 10.38 10.31 10.33 10.2 C 10.28 10.11 10.19 10.06 10.09 10.08 L 4.97 10.82 C 4.19 10.93 3.39 10.71 2.78 10.2 L 1.07 8.8 C 0.58 8.4 0.51 7.68 0.9 7.18 C 1.09 6.96 1.35 6.81 1.64 6.77 L 6.02 6.2 C 6.3 6.17 6.54 5.99 6.67 5.74 Z"
       fill="url(#starGrad)" stroke="url(#starStroke)" stroke-width="0.89"/>
   </symbol>
-
-  <!-- Официальный Gram mark (ton.org/media, gram_diamond_mark) -->
+  <!-- Официальный Gram mark (ton.org/media) -->
   <symbol id="currency-gram" viewBox="0 0 100 100">
     <path d="M66.523 11.333H33.477c-4.401 0-6.601 0-8.592.616a13.792 13.792 0 0 0-4.808 2.625c-1.594 1.341-2.784 3.192-5.164 6.894L4.408 37.81c-1.572 2.446-2.358 3.67-2.572 4.956a6.322 6.322 0 0 0 .362 3.37c.482 1.212 1.51 2.24 3.567 4.296l39.033 39.034c1.821 1.82 2.731 2.731 3.781 3.072.924.3 1.918.3 2.842 0 1.05-.34 1.96-1.251 3.78-3.072l39.035-39.034c2.056-2.056 3.084-3.084 3.566-4.296a6.32 6.32 0 0 0 .362-3.37c-.214-1.287-1-2.51-2.572-4.956L85.087 21.47c-2.38-3.703-3.57-5.554-5.164-6.895a13.792 13.792 0 0 0-4.808-2.625c-1.99-.616-4.191-.616-8.592-.616z" fill="#30A1F5"/>
     <path d="M60.268 24.224c.537-1.45 2.59-1.45 3.126 0l3.71 10.027a2.2 2.2 0 0 0 1.3 1.3l10.027 3.71c1.451.537 1.451 2.59 0 3.126l-10.027 3.71a2.2 2.2 0 0 0-1.3 1.3l-3.71 10.027c-.537 1.451-2.59 1.451-3.126 0l-3.71-10.027a2.2 2.2 0 0 0-1.3-1.3l-10.027-3.71c-1.451-.537-1.451-2.589 0-3.126l10.027-3.71a2.2 2.2 0 0 0 1.3-1.3l3.71-10.027z" fill="#fff"/>
   </symbol>
-
-  <!-- Классический TON diamond (fallback / для TON-опций) -->
-  <symbol id="currency-ton" viewBox="0 0 56 56">
-    <path d="M28 56C43.464 56 56 43.464 56 28C56 12.536 43.464 0 28 0C12.536 0 0 12.536 0 28C0 43.464 12.536 56 28 56Z" fill="#0098EA"/>
-    <path d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z" fill="#fff"/>
-  </symbol>
 </svg>
+
+<!-- ================= SPLASH ================= -->
+<div class="splash photo-bg" id="splash" aria-hidden="true">
+  <div class="ph ph-fallback" data-photo="https://i.imgur.com/sHFJdVs.png"></div>
+  <div class="splash-logo-wrap">
+    <img class="splash-logo" src="https://i.imgur.com/TPMlNQL.png" alt="Sacrate"
+         onerror="this.outerHTML='<div class=&quot;splash-logo-fallback&quot;><svg><use href=&quot;#logo-sa&quot;/></svg></div>'">
+    <span class="splash-piece p1"></span><span class="splash-piece p2"></span>
+    <span class="splash-piece p3"></span><span class="splash-piece p4"></span>
+  </div>
+  <div class="splash-title grad-text" id="splashTitle"></div>
+  <div class="splash-sub">AI Reply Generator</div>
+  <div class="splash-progress"><i></i></div>
+</div>
+
+<!-- ================= ONBOARDING ================= -->
+<div class="onboard photo-bg" id="onboard">
+  <div class="ph ph-fallback" data-photo="https://i.imgur.com/JvKJ1jN.png"></div>
+  <h1><span data-i18n="ob_title">Добро пожаловать в</span> <span class="grad-text">Sacrate</span></h1>
+  <p class="ob-sub" data-i18n="ob_sub">AI, который поможет тебе ответить идеально</p>
+  <div class="ob-cards">
+    <div class="ob-card"><span class="ob-icon"><svg class="ic"><use href="#icon-sparkles"/></svg></span><div><b data-i18n="ob1">Генерируй ответы</b><small data-i18n="ob1s">3–6 вариантов на любое сообщение</small></div></div>
+    <div class="ob-card"><span class="ob-icon"><svg class="ic"><use href="#icon-message"/></svg></span><div><b data-i18n="ob2">Выбирай тон</b><small data-i18n="ob2s">От вежливого до дерзкого</small></div></div>
+    <div class="ob-card"><span class="ob-icon"><svg class="ic"><use href="#icon-copy"/></svg></span><div><b data-i18n="ob3">Копируй и отправляй</b><small data-i18n="ob3s">Один тап — и ответ готов</small></div></div>
+  </div>
+  <button class="btn btn-primary btn-lg btn-block" id="onboardStart">
+    <span data-i18n="ob_start">Начать</span><svg class="ic sm"><use href="#icon-arrow-right"/></svg>
+  </button>
+</div>
 
 <!-- ================= HEADER ================= -->
 <header class="header" id="header">
-  <div class="brand">
-    <span class="logo-badge"><svg aria-hidden="true"><use href="#logo-sa"/></svg></span>
-  </div>
-  <span style="font-weight:800;font-size:17px;letter-spacing:-.5px" class="grad-text">Sacrate</span>
+  <span id="userAvatarSlot"></span>
+  <span class="header-title grad-text">Sacrate</span>
   <button class="icon-btn" id="burgerBtn" aria-label="Открыть меню">
     <svg class="ic" aria-hidden="true"><use href="#icon-menu"/></svg>
   </button>
 </header>
 
-<!-- ================= BURGER MENU ================= -->
+<!-- ================= DRAWER ================= -->
 <div class="overlay" id="drawerOverlay"></div>
 <nav class="drawer" id="drawer" aria-label="Главное меню">
   <div class="drawer-head">
-    <span class="drawer-title">Меню</span>
-    <button class="icon-btn" id="drawerClose" aria-label="Закрыть меню">
-      <svg class="ic" aria-hidden="true"><use href="#icon-close"/></svg>
-    </button>
+    <span class="drawer-brand">
+      <img src="https://i.imgur.com/TPMlNQL.png" alt="" onerror="this.style.display='none'">
+      <span class="grad-text">Sacrate</span>
+    </span>
+    <button class="icon-btn" id="drawerClose" aria-label="Закрыть меню"><svg class="ic"><use href="#icon-close"/></svg></button>
   </div>
   <div id="menuItems">
-    <button class="menu-item" data-view="profile"><svg class="ic" aria-hidden="true"><use href="#icon-user"/></svg><span data-i18n="menu_profile">Профиль</span></button>
-    <button class="menu-item" data-action="subscription"><svg class="ic" aria-hidden="true"><use href="#icon-crown"/></svg><span data-i18n="menu_sub">Подписка</span></button>
-    <button class="menu-item" data-view="history"><svg class="ic" aria-hidden="true"><use href="#icon-clock"/></svg><span data-i18n="menu_history">История</span></button>
-    <button class="menu-item" data-view="settings"><svg class="ic" aria-hidden="true"><use href="#icon-settings"/></svg><span data-i18n="menu_settings">Настройки</span></button>
-    <button class="menu-item" data-view="help"><svg class="ic" aria-hidden="true"><use href="#icon-help"/></svg><span data-i18n="menu_help">Помощь</span></button>
-    <button class="menu-item" data-action="closeDrawer"><svg class="ic" aria-hidden="true"><use href="#icon-close"/></svg><span data-i18n="menu_close">Закрыть</span></button>
+    <button class="menu-item" data-view="profile"><svg class="ic"><use href="#icon-user"/></svg><span data-i18n="menu_profile">Профиль</span></button>
+    <button class="menu-item" data-action="subscription"><svg class="ic"><use href="#icon-crown"/></svg><span data-i18n="menu_sub">Подписка</span></button>
+    <button class="menu-item" data-view="features"><svg class="ic"><use href="#icon-sparkles"/></svg><span data-i18n="menu_features">Возможности</span></button>
+    <button class="menu-item" data-view="faq"><svg class="ic"><use href="#icon-help"/></svg><span>FAQ</span></button>
+    <button class="menu-item" data-view="contact"><svg class="ic"><use href="#icon-message"/></svg><span data-i18n="menu_contact">Связь</span></button>
+    <button class="menu-item" data-view="settings"><svg class="ic"><use href="#icon-settings"/></svg><span data-i18n="menu_settings">Настройки</span></button>
+    <button class="menu-item" data-action="closeDrawer"><svg class="ic"><use href="#icon-close"/></svg><span data-i18n="menu_close">Закрыть</span></button>
   </div>
-  <div class="drawer-foot">Sacrate · AI Reply Generator</div>
+  <div class="drawer-foot">Sacrate · Premium AI Replies</div>
 </nav>
 
 <!-- ================= MAIN ================= -->
 <main class="main">
+  <!-- Хлебные крошки -->
+  <nav class="crumbs" id="crumbs" aria-label="Навигация"></nav>
 
-  <!-- ===== HOME VIEW ===== -->
+  <!-- ===== HOME ===== -->
   <section class="view active" id="view-home">
     <div class="hero">
       <h1 data-i18n="hero_title">Ответь <span class="grad-text">идеально</span></h1>
-      <p data-i18n="hero_sub">AI подберёт варианты ответа в нужном тоне</p>
+      <p data-i18n="hero_sub">Премиальный AI подберёт варианты ответа в нужном тоне</p>
     </div>
 
-    <!-- Subscription status -->
-    <div class="sub-card" id="subCard">
+    <div class="sub-card glass" id="subCard">
       <div class="sub-row">
-        <span class="plan-badge free" id="planBadge">
-          <svg class="ic sm" aria-hidden="true"><use href="#icon-user"/></svg><span id="planName">Free</span>
-        </span>
-        <button class="btn btn-primary btn-sm" id="upgradeBtn">
-          <svg class="ic sm" aria-hidden="true"><use href="#icon-bolt"/></svg><span>Upgrade</span>
-        </button>
+        <span class="plan-badge free" id="planBadge"><svg class="ic sm"><use href="#icon-user"/></svg><span>Free</span></span>
+        <button class="btn btn-gold btn-sm" id="upgradeBtn"><svg class="ic sm"><use href="#icon-bolt"/></svg><span>Upgrade</span></button>
       </div>
       <div class="usage-text" id="usageText">Использовано: 0/5</div>
       <div class="usage-bar"><div class="usage-fill" id="usageFill" style="width:0%"></div></div>
     </div>
 
-    <!-- Mode tabs -->
     <div class="tabs" id="tabs" data-active="text" role="tablist">
       <div class="tab-indicator" aria-hidden="true"></div>
-      <button class="tab active" id="tabText" role="tab" aria-selected="true">
-        <svg class="ic sm" aria-hidden="true"><use href="#icon-text"/></svg><span data-i18n="tab_text">Текст</span>
-      </button>
-      <button class="tab" id="tabVoice" role="tab" aria-selected="false">
-        <svg class="ic sm" aria-hidden="true"><use href="#icon-voice"/></svg><span data-i18n="tab_voice">Голос</span>
-        <svg class="ic lock-mini" id="voiceLock" aria-hidden="true"><use href="#icon-lock"/></svg>
-      </button>
+      <button class="tab active" id="tabText" role="tab" aria-selected="true"><svg class="ic sm"><use href="#icon-text"/></svg><span data-i18n="tab_text">Текст</span></button>
+      <button class="tab" id="tabVoice" role="tab" aria-selected="false"><svg class="ic sm"><use href="#icon-voice"/></svg><span data-i18n="tab_voice">Голос</span><svg class="ic lock-mini" id="voiceLock"><use href="#icon-lock"/></svg></button>
+      <button class="tab" id="tabChat" role="tab" aria-selected="false"><svg class="ic sm"><use href="#icon-sparkles"/></svg><span data-i18n="tab_chat">Ассистент</span></button>
     </div>
 
-    <!-- TEXT PANEL -->
+    <!-- TEXT -->
     <div class="panel active" id="panelText" role="tabpanel">
-      <div class="input-card">
+      <div class="input-card glass">
         <textarea id="msgInput" maxlength="2000" data-i18n-ph="input_ph" placeholder="Вставьте сообщение, на которое нужно ответить..."></textarea>
         <div class="char-count"><span id="charCount">0</span>/2000</div>
       </div>
-
       <h3 class="section-title" data-i18n="tone_title">Тональность</h3>
-      <div class="tone-grid" id="toneGrid"><!-- рендерится JS --></div>
-
+      <div class="tone-grid" id="toneGrid"></div>
       <div style="margin-top:18px">
         <button class="btn btn-primary btn-block" id="generateBtn">
-          <svg class="ic sm" aria-hidden="true"><use href="#icon-send"/></svg>
-          <span data-i18n="btn_generate">Сгенерировать ответы</span>
+          <svg class="ic sm"><use href="#icon-send"/></svg><span data-i18n="btn_generate">Сгенерировать ответы</span>
         </button>
       </div>
     </div>
 
-    <!-- VOICE PANEL -->
+    <!-- VOICE -->
     <div class="panel" id="panelVoice" role="tabpanel">
-      <div class="input-card">
+      <div class="input-card glass">
         <div class="voice-zone">
-          <button class="rec-btn" id="recBtn" aria-label="Начать запись">
-            <svg class="ic" id="recIcon" aria-hidden="true"><use href="#icon-mic"/></svg>
-          </button>
+          <button class="rec-btn" id="recBtn" aria-label="Начать запись"><svg class="ic" id="recIcon"><use href="#icon-mic"/></svg></button>
           <div class="rec-timer" id="recTimer">0:00</div>
-          <div class="waveform" id="waveform" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
+          <div class="waveform" id="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <p class="rec-hint" id="recHint" data-i18n="rec_hint">Нажмите, чтобы записать голосовое сообщение</p>
         </div>
         <div id="voiceResult"></div>
@@ -555,20 +663,68 @@ audio{width:100%;height:40px;margin-top:10px;border-radius:10px}
       <div class="tone-grid" id="toneGridVoice"></div>
     </div>
 
-    <!-- RESULTS -->
+    <!-- AI CHAT -->
+    <div class="panel" id="panelChat" role="tabpanel">
+      <div class="chat-wrap glass">
+        <div class="chat-list" id="chatList"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" maxlength="500" data-i18n-ph="chat_ph" placeholder="Спросите о возможностях Sacrate..." aria-label="Сообщение ассистенту">
+          <button class="chat-send" id="chatSend" aria-label="Отправить"><svg class="ic sm"><use href="#icon-send"/></svg></button>
+        </div>
+      </div>
+    </div>
+
     <div class="results" id="results" hidden>
       <h3 class="section-title" data-i18n="results_title">Варианты ответа</h3>
       <div id="resultsList"></div>
     </div>
   </section>
 
-  <!-- ===== PROFILE VIEW ===== -->
+  <!-- ===== FEATURES ===== -->
+  <section class="view" id="view-features">
+    <div class="back-row">
+      <button class="icon-btn back-btn" aria-label="Назад"><svg class="ic"><use href="#icon-arrow-left"/></svg></button>
+      <h2 data-i18n="menu_features">Возможности</h2>
+    </div>
+    <div class="features-hero photo-bg">
+      <div class="ph ph-fallback" data-photo="https://i.imgur.com/n3A9Qeg.png"></div>
+      <h1><span data-i18n="feat_title">Возможности</span> <span class="grad-text">Sacrate</span></h1>
+      <p data-i18n="feat_sub">Всё, что нужно для идеальной переписки</p>
+    </div>
+    <div id="featuresList"></div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="view" id="view-faq">
+    <div class="back-row">
+      <button class="icon-btn back-btn" aria-label="Назад"><svg class="ic"><use href="#icon-arrow-left"/></svg></button>
+      <h2 data-i18n="faq_title">Частые вопросы</h2>
+    </div>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="view" id="view-contact">
+    <div class="back-row">
+      <button class="icon-btn back-btn" aria-label="Назад"><svg class="ic"><use href="#icon-arrow-left"/></svg></button>
+      <h2 data-i18n="menu_contact">Связь</h2>
+    </div>
+    <div class="contact-card glass">
+      <h1 data-i18n="contact_title">Есть вопросы?</h1>
+      <p data-i18n="contact_sub">Напиши мне напрямую в Telegram</p>
+      <a class="contact-btn" href="https://t.me/sacrifixzapp" target="_blank" rel="noopener" id="contactLink">
+        <svg class="ic"><use href="#icon-telegram"/></svg><span>@sacrifixzapp</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== PROFILE ===== -->
   <section class="view" id="view-profile">
     <div class="back-row">
       <button class="icon-btn back-btn" aria-label="Назад"><svg class="ic"><use href="#icon-arrow-left"/></svg></button>
       <h2 data-i18n="menu_profile">Профиль</h2>
     </div>
-    <div class="list-card">
+    <div class="list-card glass">
       <div class="kv"><span class="k">ID</span><span class="v" id="profId">—</span></div>
       <div class="kv"><span class="k" data-i18n="prof_name">Имя</span><span class="v" id="profName">—</span></div>
       <div class="kv"><span class="k" data-i18n="prof_plan">План</span><span class="v" id="profPlan">Free</span></div>
@@ -576,64 +732,25 @@ audio{width:100%;height:40px;margin-top:10px;border-radius:10px}
       <div class="kv"><span class="k" data-i18n="prof_today">Запросов сегодня</span><span class="v" id="profUsage">0</span></div>
       <div class="kv"><span class="k" data-i18n="prof_trial">Пробный день</span><span class="v" id="profTrial">—</span></div>
     </div>
-    <button class="btn btn-primary btn-block" id="profileUpgrade">
-      <svg class="ic sm"><use href="#icon-crown"/></svg><span data-i18n="btn_get_plus">Получить Plus</span>
-    </button>
+    <button class="btn btn-gold btn-block" id="profileUpgrade"><svg class="ic sm"><use href="#icon-crown"/></svg><span data-i18n="btn_get_plus">Получить Plus</span></button>
   </section>
 
-  <!-- ===== HISTORY VIEW ===== -->
-  <section class="view" id="view-history">
-    <div class="back-row">
-      <button class="icon-btn back-btn" aria-label="Назад"><svg class="ic"><use href="#icon-arrow-left"/></svg></button>
-      <h2 data-i18n="menu_history">История</h2>
-      <button class="icon-btn" id="clearHistory" aria-label="Очистить историю" style="margin-left:auto">
-        <svg class="ic"><use href="#icon-trash"/></svg>
-      </button>
-    </div>
-    <div id="historyList"></div>
-  </section>
-
-  <!-- ===== SETTINGS VIEW ===== -->
+  <!-- ===== SETTINGS ===== -->
   <section class="view" id="view-settings">
     <div class="back-row">
       <button class="icon-btn back-btn" aria-label="Назад"><svg class="ic"><use href="#icon-arrow-left"/></svg></button>
       <h2 data-i18n="menu_settings">Настройки</h2>
     </div>
-    <div class="list-card">
-      <div class="kv">
-        <span class="k" data-i18n="set_lang">Язык</span>
-        <div class="seg" id="langSeg">
-          <button data-lang="ru" class="active">RU</button>
-          <button data-lang="en">EN</button>
-        </div>
+    <div class="list-card glass">
+      <div class="kv"><span class="k" data-i18n="set_lang">Язык</span>
+        <div class="seg" id="langSeg"><button data-lang="ru" class="active">RU</button><button data-lang="en">EN</button></div>
       </div>
-      <div class="kv">
-        <span class="k" data-i18n="set_notif">Уведомления</span>
-        <button class="switch on" id="notifSwitch" role="switch" aria-checked="true" aria-label="Уведомления"></button>
-      </div>
-      <div class="kv">
-        <span class="k" data-i18n="set_haptic">Виброотклик</span>
-        <button class="switch on" id="hapticSwitch" role="switch" aria-checked="true" aria-label="Виброотклик"></button>
-      </div>
-      <div class="kv">
-        <span class="k" data-i18n="set_theme">Тема</span>
-        <span class="v" style="display:flex;align-items:center;gap:6px;color:var(--text-muted)">
-          <svg class="ic sm"><use href="#icon-lock"/></svg><span data-i18n="set_dark">Тёмная</span>
-        </span>
+      <div class="kv"><span class="k" data-i18n="set_notif">Уведомления</span><button class="switch on" id="notifSwitch" role="switch" aria-checked="true" aria-label="Уведомления"></button></div>
+      <div class="kv"><span class="k" data-i18n="set_haptic">Виброотклик</span><button class="switch on" id="hapticSwitch" role="switch" aria-checked="true" aria-label="Виброотклик"></button></div>
+      <div class="kv"><span class="k" data-i18n="set_theme">Тема</span>
+        <span class="v" style="display:flex;align-items:center;gap:6px;color:var(--text-muted)"><svg class="ic sm"><use href="#icon-lock"/></svg><span data-i18n="set_dark">Тёмная</span></span>
       </div>
     </div>
-  </section>
-
-  <!-- ===== HELP VIEW ===== -->
-  <section class="view" id="view-help">
-    <div class="back-row">
-      <button class="icon-btn back-btn" aria-label="Назад"><svg class="ic"><use href="#icon-arrow-left"/></svg></button>
-      <h2 data-i18n="menu_help">Помощь</h2>
-    </div>
-    <div class="list-card"><div class="faq-q" data-i18n="faq1q">Как это работает?</div><div class="faq-a" data-i18n="faq1a">Вставьте входящее сообщение, выберите тон — AI предложит несколько вариантов ответа. Копируйте или отправляйте в чат одним нажатием.</div></div>
-    <div class="list-card"><div class="faq-q" data-i18n="faq2q">Что даёт Plus?</div><div class="faq-a" data-i18n="faq2a">6 вариантов вместо 3, безлимитные запросы, все тональности, голосовой режим и приоритетная обработка.</div></div>
-    <div class="list-card"><div class="faq-q" data-i18n="faq3q">Как оплатить?</div><div class="faq-a" data-i18n="faq3a">Telegram Stars — мгновенно внутри Telegram. Gram (TON) — через подключённый кошелёк. Есть бесплатный пробный день.</div></div>
-    <div class="list-card"><div class="faq-q" data-i18n="faq4q">Лимит обновляется?</div><div class="faq-a" data-i18n="faq4a">Да, 5 бесплатных запросов обновляются каждый день в полночь по вашему времени.</div></div>
   </section>
 </main>
 
@@ -641,323 +758,406 @@ audio{width:100%;height:40px;margin-top:10px;border-radius:10px}
 <div class="modal-wrap" id="subModal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
   <div class="modal">
     <div class="modal-head">
-      <span class="modal-title grad-text" id="subModalTitle">Sacrate Plus</span>
-      <button class="icon-btn modal-close" id="subModalClose" aria-label="Закрыть">
-        <svg class="ic"><use href="#icon-close"/></svg>
-      </button>
+      <span class="modal-title gold-text" id="subModalTitle">Sacrate Plus</span>
+      <button class="icon-btn modal-close" id="subModalClose" aria-label="Закрыть"><svg class="ic"><use href="#icon-close"/></svg></button>
     </div>
     <p class="modal-sub" data-i18n="sub_desc">6 вариантов · безлимит · голосовой режим · все тональности</p>
-    <div id="payOptions"><!-- рендерится JS --></div>
+    <div id="payOptions"></div>
     <div class="modal-actions">
-      <button class="btn btn-primary btn-block" id="payConfirm">
-        <svg class="ic sm"><use href="#icon-credit-card"/></svg><span data-i18n="btn_checkout">Оформить</span>
-      </button>
+      <button class="btn btn-primary btn-block" id="payConfirm"><svg class="ic sm"><use href="#icon-credit-card"/></svg><span data-i18n="btn_checkout">Оформить</span></button>
       <button class="btn btn-ghost btn-block" id="payCancel" data-i18n="btn_cancel">Отмена</button>
     </div>
   </div>
 </div>
 
-<!-- ================= TOASTS ================= -->
 <div class="toast-zone" id="toastZone" aria-live="polite"></div>
 
 <script>
 'use strict';
 /* ============================================================
-   SACRATE MINI APP — LOGIC
+   SACRATE PREMIUM — LOGIC
+   Совместимо с существующим worker.js: экшены generate / transcribe /
+   create_invoice / activate_trial / create_ton_payment / check_ton_payment
+   не изменены. Новый экшен: chat (BOT2_KEY).
    ============================================================ */
 
-/* ---------- Конфигурация ---------- */
 const CONFIG = {
-  // ЗАМЕНИТЕ на URL вашего Cloudflare Worker после деплоя:
-  API_URL: 'https://sacrate-api.YOUR-SUBDOMAIN.workers.dev',
-  // Манифест TON Connect должен лежать рядом с index.html на GitHub Pages:
+  API_URL: 'https://sacrate-api.YOUR-SUBDOMAIN.workers.dev', // ваш развёрнутый Worker
   TON_MANIFEST: 'https://YOUR-USERNAME.github.io/sacrate/tonconnect-manifest.json',
   FREE_DAILY_LIMIT: 5,
   FREE_VARIANTS: 3,
   PLUS_VARIANTS: 6,
   HISTORY_MAX: 10,
+  CHAT_MAX: 40,
+  PHOTOS: {
+    avatar:   'https://i.imgur.com/TPMlNQL.png',
+    splash:   'https://i.imgur.com/sHFJdVs.png',
+    onboard:  'https://i.imgur.com/JvKJ1jN.png',
+    features: 'https://i.imgur.com/n3A9Qeg.png',
+  },
 };
 
-/* ---------- Telegram SDK (с fallback для браузера) ---------- */
+/* ---------- Telegram SDK ---------- */
 const tg = window.Telegram?.WebApp;
 const inTelegram = !!(tg && tg.initDataUnsafe?.user);
-if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor?.('#0a0a0a'); tg.setBackgroundColor?.('#0a0a0a'); } catch(e){} }
-
-function haptic(type='light'){
-  if (!state.haptic) return;
-  try { tg?.HapticFeedback?.impactOccurred(type); } catch(e){}
-}
-function hapticNotify(kind='success'){
-  if (!state.haptic) return;
-  try { tg?.HapticFeedback?.notificationOccurred(kind); } catch(e){}
-}
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor?.('#050505'); tg.setBackgroundColor?.('#050505'); } catch(e){} }
+function haptic(type='light'){ if(!state.haptic) return; try{ tg?.HapticFeedback?.impactOccurred(type);}catch(e){} }
+function hapticNotify(kind='success'){ if(!state.haptic) return; try{ tg?.HapticFeedback?.notificationOccurred(kind);}catch(e){} }
 
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
-    hero_title:'Ответь <span class="grad-text">идеально</span>', hero_sub:'AI подберёт варианты ответа в нужном тоне',
-    tab_text:'Текст', tab_voice:'Голос', tone_title:'Тональность', results_title:'Варианты ответа',
+    ob_title:'Добро пожаловать в', ob_sub:'AI, который поможет тебе ответить идеально',
+    ob1:'Генерируй ответы', ob1s:'3–6 вариантов на любое сообщение',
+    ob2:'Выбирай тон', ob2s:'От вежливого до дерзкого',
+    ob3:'Копируй и отправляй', ob3s:'Один тап — и ответ готов', ob_start:'Начать',
+    hero_title:'Ответь <span class="grad-text">идеально</span>', hero_sub:'Премиальный AI подберёт варианты ответа в нужном тоне',
+    tab_text:'Текст', tab_voice:'Голос', tab_chat:'Ассистент', tone_title:'Тональность', results_title:'Варианты ответа',
     input_ph:'Вставьте сообщение, на которое нужно ответить...', btn_generate:'Сгенерировать ответы',
     rec_hint:'Нажмите, чтобы записать голосовое сообщение', rec_stop:'Идёт запись — нажмите, чтобы остановить',
-    menu_profile:'Профиль', menu_sub:'Подписка', menu_history:'История', menu_settings:'Настройки', menu_help:'Помощь', menu_close:'Закрыть',
+    chat_ph:'Спросите о возможностях Sacrate...', chat_empty:'Привет! Я ассистент Sacrate. Спроси меня о тарифах, тональностях или о том, как всё работает.',
+    menu_profile:'Профиль', menu_sub:'Подписка', menu_features:'Возможности', menu_contact:'Связь', menu_settings:'Настройки', menu_close:'Закрыть',
+    crumb_home:'Главная',
+    feat_title:'Возможности', feat_sub:'Всё, что нужно для идеальной переписки',
+    faq_title:'Частые вопросы', contact_title:'Есть вопросы?', contact_sub:'Напиши мне напрямую в Telegram',
     sub_desc:'6 вариантов · безлимит · голосовой режим · все тональности', btn_checkout:'Оформить', btn_cancel:'Отмена',
     btn_get_plus:'Получить Plus', prof_name:'Имя', prof_plan:'План', prof_until:'Действует до', prof_today:'Запросов сегодня', prof_trial:'Пробный день',
     set_lang:'Язык', set_notif:'Уведомления', set_haptic:'Виброотклик', set_theme:'Тема', set_dark:'Тёмная',
-    faq1q:'Как это работает?', faq1a:'Вставьте входящее сообщение, выберите тон — AI предложит несколько вариантов ответа. Копируйте или отправляйте в чат одним нажатием.',
-    faq2q:'Что даёт Plus?', faq2a:'6 вариантов вместо 3, безлимитные запросы, все тональности, голосовой режим и приоритетная обработка.',
-    faq3q:'Как оплатить?', faq3a:'Telegram Stars — мгновенно внутри Telegram. Gram (TON) — через подключённый кошелёк. Есть бесплатный пробный день.',
-    faq4q:'Лимит обновляется?', faq4a:'Да, 5 бесплатных запросов обновляются каждый день в полночь по вашему времени.',
     used:'Использовано', unlimited:'Безлимитные запросы', copy:'Копировать', send_chat:'В чат',
     copied:'Скопировано', copy_fail:'Не удалось скопировать', sent:'Отправлено в чат',
     empty_input:'Введите текст сообщения', limit_reached:'Дневной лимит исчерпан. Оформите Plus', plus_only:'Доступно в Plus',
     gen_error:'Ошибка генерации. Попробуйте ещё раз', mic_denied:'Нет доступа к микрофону', transcribing:'Расшифровка...',
     transcript:'Расшифровка', generating:'Генерация...', trial_activated:'Пробный день активирован', trial_used:'Пробный день уже использован',
     invoice_error:'Не удалось создать счёт', wallet_connect:'Подключите кошелёк', pay_success:'Оплата получена. Plus активирован',
-    history_empty:'История пуста', history_cleared:'История очищена', repeat:'Повторить запрос',
+    chat_error:'Ассистент недоступен. Попробуйте позже', assistant:'Ассистент',
     week:'Неделя', month:'Месяц', week_ton:'Неделя · Gram', month_ton:'Месяц · Gram', trial:'Пробный день',
     free_price:'Бесплатно', popular:'Популярное', available:'Доступен', used_m:'Использован',
     tones:{polite:['Вежливый','Мягко и уважительно'],bold:['Дерзкий','С характером и огоньком'],neutral:['Нейтральный','Спокойно и по делу'],short:['Краткий','Максимум смысла, минимум слов'],casual:['Разговорный','Как другу в личке'],pro:['Профессиональный','Деловой стиль']},
+    features:[
+      ['icon-sparkles','Генерация ответов','AI создаёт 3–6 готовых вариантов ответа на любое входящее сообщение.'],
+      ['icon-voice','Голосовые сообщения','Записывайте голос прямо в приложении — Whisper расшифрует, AI ответит.'],
+      ['icon-user','Персонализация стиля','Шесть тональностей: от вежливого до дерзкого. Ответ звучит как вы.'],
+      ['icon-send','Inline режим','Отправляйте сгенерированные ответы в любой чат одним нажатием.'],
+      ['icon-help','AI Ассистент','Встроенный чат-помощник ответит на вопросы о боте и тарифах.'],
+      ['icon-crown','Безлимит Plus','6 вариантов, безлимитные запросы, голосовой режим и приоритетная обработка.'],
+    ],
+    faqs:[
+      ['Как это работает?','Вставьте входящее сообщение, выберите тон — AI предложит несколько вариантов ответа. Копируйте или отправляйте в чат одним нажатием.'],
+      ['Что даёт Plus?','6 вариантов вместо 3, безлимитные запросы, все тональности, голосовой режим и приоритетная обработка.'],
+      ['Как оплатить?','Telegram Stars — мгновенно внутри Telegram. Gram (TON) — через подключённый кошелёк. Есть бесплатный пробный день.'],
+      ['Лимит обновляется?','Да, 5 бесплатных запросов обновляются каждый день в полночь по вашему времени.'],
+      ['Как работает персонализация?','Вы выбираете тональность перед генерацией — AI адаптирует стиль, лексику и длину каждого варианта под неё.'],
+      ['Безопасно ли?','Запросы идут через защищённый сервер, платёжные данные обрабатывает Telegram и TON. Мы не храним ваши переписки на сервере.'],
+    ],
+    suggest:['Что даёт Plus?','Как записать голосовое?','Сколько стоит подписка?'],
   },
   en: {
-    hero_title:'Reply <span class="grad-text">perfectly</span>', hero_sub:'AI crafts reply options in the right tone',
-    tab_text:'Text', tab_voice:'Voice', tone_title:'Tone', results_title:'Reply options',
+    ob_title:'Welcome to', ob_sub:'AI that helps you reply perfectly',
+    ob1:'Generate replies', ob1s:'3–6 options for any message',
+    ob2:'Pick a tone', ob2s:'From polite to bold',
+    ob3:'Copy and send', ob3s:'One tap — reply ready', ob_start:'Get started',
+    hero_title:'Reply <span class="grad-text">perfectly</span>', hero_sub:'Premium AI crafts reply options in the right tone',
+    tab_text:'Text', tab_voice:'Voice', tab_chat:'Assistant', tone_title:'Tone', results_title:'Reply options',
     input_ph:'Paste the message you need to reply to...', btn_generate:'Generate replies',
     rec_hint:'Tap to record a voice message', rec_stop:'Recording — tap to stop',
-    menu_profile:'Profile', menu_sub:'Subscription', menu_history:'History', menu_settings:'Settings', menu_help:'Help', menu_close:'Close',
+    chat_ph:'Ask about Sacrate features...', chat_empty:'Hi! I am the Sacrate assistant. Ask me about plans, tones or how things work.',
+    menu_profile:'Profile', menu_sub:'Subscription', menu_features:'Features', menu_contact:'Contact', menu_settings:'Settings', menu_close:'Close',
+    crumb_home:'Home',
+    feat_title:'Features of', feat_sub:'Everything you need for perfect conversations',
+    faq_title:'FAQ', contact_title:'Got questions?', contact_sub:'Message me directly on Telegram',
     sub_desc:'6 variants · unlimited · voice mode · all tones', btn_checkout:'Checkout', btn_cancel:'Cancel',
     btn_get_plus:'Get Plus', prof_name:'Name', prof_plan:'Plan', prof_until:'Valid until', prof_today:'Requests today', prof_trial:'Trial day',
     set_lang:'Language', set_notif:'Notifications', set_haptic:'Haptics', set_theme:'Theme', set_dark:'Dark',
-    faq1q:'How does it work?', faq1a:'Paste an incoming message, pick a tone — AI suggests several replies. Copy or send to chat in one tap.',
-    faq2q:'What does Plus give?', faq2a:'6 variants instead of 3, unlimited requests, all tones, voice mode and priority processing.',
-    faq3q:'How to pay?', faq3a:'Telegram Stars — instantly inside Telegram. Gram (TON) — via a connected wallet. There is a free trial day.',
-    faq4q:'Does the limit reset?', faq4a:'Yes, 5 free requests reset every day at midnight your local time.',
     used:'Used', unlimited:'Unlimited requests', copy:'Copy', send_chat:'To chat',
     copied:'Copied', copy_fail:'Copy failed', sent:'Sent to chat',
     empty_input:'Enter a message first', limit_reached:'Daily limit reached. Get Plus', plus_only:'Plus only',
     gen_error:'Generation error. Try again', mic_denied:'Microphone access denied', transcribing:'Transcribing...',
     transcript:'Transcript', generating:'Generating...', trial_activated:'Trial day activated', trial_used:'Trial already used',
     invoice_error:'Failed to create invoice', wallet_connect:'Connect a wallet', pay_success:'Payment received. Plus activated',
-    history_empty:'History is empty', history_cleared:'History cleared', repeat:'Repeat request',
+    chat_error:'Assistant unavailable. Try later', assistant:'Assistant',
     week:'Week', month:'Month', week_ton:'Week · Gram', month_ton:'Month · Gram', trial:'Trial day',
     free_price:'Free', popular:'Popular', available:'Available', used_m:'Used',
     tones:{polite:['Polite','Soft and respectful'],bold:['Bold','With attitude'],neutral:['Neutral','Calm and factual'],short:['Brief','Maximum meaning, few words'],casual:['Casual','Like texting a friend'],pro:['Professional','Business style']},
+    features:[
+      ['icon-sparkles','Reply generation','AI creates 3–6 ready-to-send replies to any incoming message.'],
+      ['icon-voice','Voice messages','Record right in the app — Whisper transcribes, AI replies.'],
+      ['icon-user','Style personalization','Six tones: from polite to bold. The reply sounds like you.'],
+      ['icon-send','Inline mode','Send generated replies to any chat in one tap.'],
+      ['icon-help','AI Assistant','Built-in helper chat answers questions about the bot and plans.'],
+      ['icon-crown','Unlimited Plus','6 variants, unlimited requests, voice mode and priority processing.'],
+    ],
+    faqs:[
+      ['How does it work?','Paste an incoming message, pick a tone — AI suggests several replies. Copy or send to chat in one tap.'],
+      ['What does Plus give?','6 variants instead of 3, unlimited requests, all tones, voice mode and priority processing.'],
+      ['How to pay?','Telegram Stars — instantly inside Telegram. Gram (TON) — via a connected wallet. There is a free trial day.'],
+      ['Does the limit reset?','Yes, 5 free requests reset every day at midnight your local time.'],
+      ['How does personalization work?','You pick a tone before generating — AI adapts style, vocabulary and length of each variant to it.'],
+      ['Is it safe?','Requests go through a secure server, payments are handled by Telegram and TON. We do not store your conversations server-side.'],
+    ],
+    suggest:['What does Plus give?','How to record voice?','How much is a subscription?'],
   }
 };
 const t = k => I18N[state.language][k] ?? k;
 
-/* ---------- Состояние + localStorage ---------- */
-const STORAGE_KEY = 'sacrate_state_v1';
+/* ---------- State ---------- */
+const STORAGE_KEY = 'sacrate_state_v2';
 const todayStr = () => new Date().toISOString().slice(0,10);
-
 const defaultState = {
   userId: String(tg?.initDataUnsafe?.user?.id ?? 'local-' + Math.random().toString(36).slice(2,10)),
-  plan: 'free',
-  usageToday: 0,
-  lastUsageDate: todayStr(),
-  subscriptionEnd: null,
-  trialUsed: false,
-  language: (tg?.initDataUnsafe?.user?.language_code === 'en') ? 'en' : 'ru',
-  notifications: true,
-  haptic: true,
-  history: [],
+  plan:'free', usageToday:0, lastUsageDate:todayStr(), subscriptionEnd:null, trialUsed:false,
+  language:(tg?.initDataUnsafe?.user?.language_code==='en')?'en':'ru',
+  notifications:true, haptic:true, history:[], chatHistory:[],
 };
 let state = loadState();
-
 function loadState(){
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const s = raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
-    // сброс дневного лимита
-    if (s.lastUsageDate !== todayStr()) { s.usageToday = 0; s.lastUsageDate = todayStr(); }
-    // истечение подписки
-    if (s.subscriptionEnd && new Date(s.subscriptionEnd) < new Date()) { s.plan = 'free'; s.subscriptionEnd = null; }
+  try{
+    // миграция со старой версии
+    const old = localStorage.getItem('sacrate_state_v1');
+    const raw = localStorage.getItem(STORAGE_KEY) || old;
+    const s = raw ? {...defaultState, ...JSON.parse(raw)} : {...defaultState};
+    if (s.lastUsageDate !== todayStr()){ s.usageToday=0; s.lastUsageDate=todayStr(); }
+    if (s.subscriptionEnd && new Date(s.subscriptionEnd) < new Date()){ s.plan='free'; s.subscriptionEnd=null; }
+    if (!Array.isArray(s.chatHistory)) s.chatHistory=[];
     return s;
-  } catch(e){ return { ...defaultState }; }
+  }catch(e){ return {...defaultState}; }
 }
-function saveState(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
-const isPlus = () => state.plan === 'plus';
-
-/* ---------- Тональности ---------- */
-const TONES = [
-  { id:'polite',  icon:'icon-sparkles', plus:false },
-  { id:'bold',    icon:'icon-bolt',     plus:false },
-  { id:'neutral', icon:'icon-text',     plus:false },
-  { id:'short',   icon:'icon-message',  plus:false },
-  { id:'casual',  icon:'icon-message',  plus:true  },
-  { id:'pro',     icon:'icon-crown',    plus:true  },
-];
-let selectedTone = 'polite';
+function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+const isPlus = () => state.plan==='plus';
 
 /* ---------- DOM helpers ---------- */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const icon = (id, cls='ic') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = (id,cls='ic') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- Toast ---------- */
-function toast(msg, kind='success'){
-  const zone = $('#toastZone');
-  const el = document.createElement('div');
-  el.className = `toast ${kind}`;
-  el.innerHTML = icon(kind==='success'?'icon-check':kind==='error'?'icon-x':'icon-info','ic sm') + `<span>${esc(msg)}</span>`;
-  zone.appendChild(el);
-  hapticNotify(kind==='error'?'error':'success');
-  setTimeout(()=>{ el.classList.add('hide'); setTimeout(()=>el.remove(), 350); }, 3000);
+/* ---------- Фото с fallback ---------- */
+function initPhotos(){
+  $$('.ph[data-photo]').forEach(el=>{
+    const img = new Image();
+    img.onload = ()=>{ el.classList.remove('ph-fallback'); el.style.backgroundImage=`url("${el.dataset.photo}")`; };
+    img.onerror = ()=>{ el.classList.add('ph-fallback'); }; // остаётся градиент
+    img.src = el.dataset.photo;
+  });
 }
 
-/* ---------- Header scroll effect ---------- */
-addEventListener('scroll', () => {
-  $('#header').classList.toggle('scrolled', scrollY > 8);
-}, { passive:true });
+/* ---------- Splash ---------- */
+function runSplash(){
+  // побуквенная анимация "Sacrate"
+  $('#splashTitle').innerHTML = 'Sacrate'.split('').map((ch,i)=>
+    `<span style="animation-delay:${.5+i*.1}s">${ch}</span>`).join('');
+  setTimeout(()=>{
+    $('#splash').classList.add('hide');
+    setTimeout(()=>$('#splash').remove(), 550);
+    if (localStorage.getItem('sacrate_onboarded') === null) $('#onboard').classList.add('on');
+  }, 2500);
+}
+$('#onboardStart').onclick = ()=>{
+  localStorage.setItem('sacrate_onboarded','true');
+  $('#onboard').classList.remove('on');
+  haptic('medium');
+};
+
+/* ---------- Avatar пользователя ---------- */
+function renderAvatar(){
+  const url = tg?.initDataUnsafe?.user?.photo_url;
+  $('#userAvatarSlot').innerHTML = url
+    ? `<img class="user-avatar" src="${esc(url)}" alt="avatar" onerror="this.outerHTML='<span class=&quot;user-avatar-fallback&quot;><svg class=&quot;ic&quot;><use href=&quot;#icon-user&quot;/></svg></span>'">`
+    : `<span class="user-avatar-fallback">${icon('icon-user')}</span>`;
+}
+
+/* ---------- Toast ---------- */
+function toast(msg,kind='success'){
+  const el=document.createElement('div');
+  el.className=`toast ${kind}`;
+  el.innerHTML=icon(kind==='success'?'icon-check':kind==='error'?'icon-x':'icon-info','ic sm')+`<span>${esc(msg)}</span>`;
+  $('#toastZone').appendChild(el);
+  hapticNotify(kind==='error'?'error':'success');
+  setTimeout(()=>{el.classList.add('hide');setTimeout(()=>el.remove(),350);},3000);
+}
+
+/* ---------- Header scroll ---------- */
+addEventListener('scroll',()=>{ $('#header').classList.toggle('scrolled', scrollY>8); },{passive:true});
+
+/* ---------- Навигация + хлебные крошки ---------- */
+const VIEW_KEYS = {home:'crumb_home',features:'menu_features',faq:null,contact:'menu_contact',profile:'menu_profile',settings:'menu_settings'};
+let currentView = 'home';
+function renderCrumbs(){
+  const c = $('#crumbs');
+  if (currentView==='home'){ c.innerHTML = `<span class="current">${t('crumb_home')}</span>`; return; }
+  const label = currentView==='faq' ? 'FAQ' : t(VIEW_KEYS[currentView]);
+  c.innerHTML = `<button data-nav="home">${t('crumb_home')}</button><span class="sep">/</span><span class="current">${esc(label)}</span>`;
+}
+$('#crumbs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-nav]'); if(b) showView(b.dataset.nav);
+});
+function showView(name){
+  $$('.view').forEach(v=>v.classList.remove('active'));
+  $('#view-'+name)?.classList.add('active');
+  currentView=name; renderCrumbs();
+  scrollTo({top:0,behavior:'smooth'});
+  if(name==='profile') renderProfile();
+  if(name==='features') renderFeatures();
+  if(name==='faq') renderFaq();
+  haptic();
+}
+$$('.back-btn').forEach(b=>b.onclick=()=>showView('home'));
 
 /* ---------- Drawer ---------- */
 function openDrawer(){ $('#drawer').classList.add('on'); $('#drawerOverlay').classList.add('on'); haptic(); }
 function closeDrawer(){ $('#drawer').classList.remove('on'); $('#drawerOverlay').classList.remove('on'); }
-$('#burgerBtn').onclick = openDrawer;
-$('#drawerClose').onclick = closeDrawer;
-$('#drawerOverlay').onclick = closeDrawer;
-$('#menuItems').addEventListener('click', e => {
-  const btn = e.target.closest('.menu-item'); if (!btn) return;
+$('#burgerBtn').onclick=openDrawer;
+$('#drawerClose').onclick=closeDrawer;
+$('#drawerOverlay').onclick=closeDrawer;
+$('#menuItems').addEventListener('click',e=>{
+  const btn=e.target.closest('.menu-item'); if(!btn) return;
   haptic();
-  if (btn.dataset.action === 'subscription') { closeDrawer(); openSubModal(); }
-  else if (btn.dataset.action === 'closeDrawer') closeDrawer();
-  else if (btn.dataset.view) { closeDrawer(); showView(btn.dataset.view); }
+  if(btn.dataset.action==='subscription'){ closeDrawer(); openSubModal(); }
+  else if(btn.dataset.action==='closeDrawer') closeDrawer();
+  else if(btn.dataset.view){ closeDrawer(); showView(btn.dataset.view); }
 });
 
-/* ---------- Views ---------- */
-function showView(name){
-  $$('.view').forEach(v => v.classList.remove('active'));
-  $('#view-' + name)?.classList.add('active');
-  scrollTo({ top:0, behavior:'smooth' });
-  if (name === 'profile') renderProfile();
-  if (name === 'history') renderHistory();
-  haptic();
+/* ---------- Features ---------- */
+function renderFeatures(){
+  $('#featuresList').innerHTML = t('features').map(([ic,name,desc],i)=>`
+    <div class="feature-card glass">
+      <span class="f-icon ${i===5?'gold':''}">${icon(ic)}</span>
+      <div><b>${esc(name)}</b><p>${esc(desc)}</p></div>
+    </div>`).join('');
 }
-$$('.back-btn').forEach(b => b.onclick = () => showView('home'));
 
-/* ---------- Подписка: рендер статуса ---------- */
+/* ---------- FAQ accordion ---------- */
+function renderFaq(){
+  $('#faqList').innerHTML = t('faqs').map(([q,a],i)=>`
+    <div class="faq-item glass" style="animation-delay:${i*.07}s">
+      <button class="faq-q" aria-expanded="false"><span>${esc(q)}</span>${icon('icon-arrow-down','ic sm')}</button>
+      <div class="faq-a"><div class="faq-a-inner">${esc(a)}</div></div>
+    </div>`).join('');
+}
+$('#faqList').addEventListener('click',e=>{
+  const q=e.target.closest('.faq-q'); if(!q) return;
+  const item=q.parentElement, body=item.querySelector('.faq-a'), open=item.classList.contains('open');
+  // закрыть остальные
+  $$('.faq-item.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight='0'; o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+  if(!open){ item.classList.add('open'); body.style.maxHeight=body.scrollHeight+'px'; q.setAttribute('aria-expanded','true'); }
+  haptic();
+});
+
+/* ---------- Подписка ---------- */
 function renderSubCard(){
-  const badge = $('#planBadge');
-  if (isPlus()) {
-    badge.className = 'plan-badge plus';
-    badge.innerHTML = icon('icon-crown','ic sm') + '<span>Plus</span>';
-    $('#usageText').textContent = t('unlimited');
-    $('#usageFill').style.width = '100%';
-    $('#upgradeBtn').style.display = 'none';
-    $('#voiceLock').style.display = 'none';
-  } else {
-    badge.className = 'plan-badge free';
-    badge.innerHTML = icon('icon-user','ic sm') + '<span>Free</span>';
-    $('#usageText').textContent = `${t('used')}: ${state.usageToday}/${CONFIG.FREE_DAILY_LIMIT}`;
-    $('#usageFill').style.width = Math.min(100, state.usageToday / CONFIG.FREE_DAILY_LIMIT * 100) + '%';
-    $('#upgradeBtn').style.display = '';
-    $('#voiceLock').style.display = '';
+  const badge=$('#planBadge');
+  if(isPlus()){
+    badge.className='plan-badge plus';
+    badge.innerHTML=icon('icon-crown','ic sm')+'<span>Plus</span>';
+    $('#usageText').textContent=t('unlimited');
+    $('#usageFill').style.width='100%';
+    $('#upgradeBtn').style.display='none';
+    $('#voiceLock').style.display='none';
+  }else{
+    badge.className='plan-badge free';
+    badge.innerHTML=icon('icon-user','ic sm')+'<span>Free</span>';
+    $('#usageText').textContent=`${t('used')}: ${state.usageToday}/${CONFIG.FREE_DAILY_LIMIT}`;
+    $('#usageFill').style.width=Math.min(100,state.usageToday/CONFIG.FREE_DAILY_LIMIT*100)+'%';
+    $('#upgradeBtn').style.display='';
+    $('#voiceLock').style.display='';
   }
-  renderTones();
-  saveState();
+  renderTones(); saveState();
 }
 
-/* ---------- Тональности: рендер ---------- */
+/* ---------- Тональности ---------- */
+const TONES=[
+  {id:'polite',icon:'icon-sparkles',plus:false},{id:'bold',icon:'icon-bolt',plus:false},
+  {id:'neutral',icon:'icon-text',plus:false},{id:'short',icon:'icon-message',plus:false},
+  {id:'casual',icon:'icon-message',plus:true},{id:'pro',icon:'icon-crown',plus:true},
+];
+let selectedTone='polite';
 function renderTones(){
-  const html = TONES.map(tone => {
-    const locked = tone.plus && !isPlus();
-    const [name, desc] = t('tones')[tone.id];
+  const html=TONES.map(tone=>{
+    const locked=tone.plus&&!isPlus();
+    const [name,desc]=t('tones')[tone.id];
     return `<button class="tone-card ${locked?'locked':''} ${selectedTone===tone.id?'selected':''}"
-        data-tone="${tone.id}" data-locked="${locked}" aria-pressed="${selectedTone===tone.id}"
-        aria-label="${esc(name)}${locked?' — '+t('plus_only'):''}">
-      ${icon(tone.icon,'ic t-icon')}
-      <div class="t-name">${esc(name)}</div>
-      <div class="t-desc">${esc(desc)}</div>
-      ${locked ? icon('icon-lock','ic tone-lock') : icon('icon-check','ic tone-check')}
-    </button>`;
+      data-tone="${tone.id}" data-locked="${locked}" aria-pressed="${selectedTone===tone.id}"
+      aria-label="${esc(name)}${locked?' — '+t('plus_only'):''}">
+      ${icon(tone.icon,'ic t-icon')}<div class="t-name">${esc(name)}</div><div class="t-desc">${esc(desc)}</div>
+      ${locked?icon('icon-lock','ic tone-lock'):icon('icon-check','ic tone-check')}</button>`;
   }).join('');
-  $('#toneGrid').innerHTML = html;
-  $('#toneGridVoice').innerHTML = html;
+  $('#toneGrid').innerHTML=html; $('#toneGridVoice').innerHTML=html;
 }
-document.addEventListener('click', e => {
-  const card = e.target.closest('.tone-card'); if (!card) return;
-  if (card.dataset.locked === 'true') { toast(t('plus_only'), 'info'); openSubModal(); return; }
-  selectedTone = card.dataset.tone;
-  haptic();
-  renderTones();
+document.addEventListener('click',e=>{
+  const card=e.target.closest('.tone-card'); if(!card) return;
+  if(card.dataset.locked==='true'){ toast(t('plus_only'),'info'); openSubModal(); return; }
+  selectedTone=card.dataset.tone; haptic(); renderTones();
 });
 
 /* ---------- Табы ---------- */
 function switchTab(mode){
-  if (mode === 'voice' && !isPlus()) { toast(t('plus_only'), 'info'); openSubModal(); return; }
-  $('#tabs').dataset.active = mode;
-  $('#tabText').classList.toggle('active', mode==='text');
-  $('#tabVoice').classList.toggle('active', mode==='voice');
-  $('#tabText').setAttribute('aria-selected', mode==='text');
-  $('#tabVoice').setAttribute('aria-selected', mode==='voice');
-  $('#panelText').classList.toggle('active', mode==='text');
-  $('#panelVoice').classList.toggle('active', mode==='voice');
+  if(mode==='voice'&&!isPlus()){ toast(t('plus_only'),'info'); openSubModal(); return; }
+  $('#tabs').dataset.active=mode;
+  [['text','#tabText','#panelText'],['voice','#tabVoice','#panelVoice'],['chat','#tabChat','#panelChat']].forEach(([m,tab,panel])=>{
+    $(tab).classList.toggle('active',m===mode);
+    $(tab).setAttribute('aria-selected',m===mode);
+    $(panel).classList.toggle('active',m===mode);
+  });
+  $('#results').hidden = mode==='chat' ? true : $('#resultsList').children.length===0;
+  if(mode==='chat') setTimeout(()=>$('#chatInput').focus(),300);
   haptic();
 }
-$('#tabText').onclick = () => switchTab('text');
-$('#tabVoice').onclick = () => switchTab('voice');
+$('#tabText').onclick=()=>switchTab('text');
+$('#tabVoice').onclick=()=>switchTab('voice');
+$('#tabChat').onclick=()=>switchTab('chat');
+$('#msgInput').addEventListener('input',e=>{ $('#charCount').textContent=e.target.value.length; });
 
-/* ---------- Счётчик символов ---------- */
-$('#msgInput').addEventListener('input', e => { $('#charCount').textContent = e.target.value.length; });
-
-/* ---------- API-клиент ---------- */
-async function api(action, payload = {}){
-  const res = await fetch(CONFIG.API_URL, {
-    method:'POST',
-    headers:{ 'Content-Type':'application/json' },
-    body: JSON.stringify({
-      action, ...payload,
-      userId: state.userId,
-      initData: tg?.initData || '',   // сервер валидирует подпись Telegram
-      lang: state.language,
-    }),
+/* ---------- API (структура совместима с worker.js) ---------- */
+async function api(action,payload={}){
+  const res=await fetch(CONFIG.API_URL,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action,...payload,userId:state.userId,initData:tg?.initData||'',lang:state.language}),
   });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const data = await res.json();
-  if (data.error) throw new Error(data.error);
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  if(data.error) throw new Error(data.error);
   return data;
 }
+const apiConfigured=()=>!CONFIG.API_URL.includes('YOUR-SUBDOMAIN');
 
-/* ---------- Демо-fallback (когда Worker не настроен) ---------- */
-function demoResponses(text, tone, count){
-  const base = {
-    polite:  ['Спасибо за сообщение! Обязательно учту это и вернусь с ответом в ближайшее время.','Благодарю, что написали. Давайте обсудим детали — мне важно понять все нюансы.','Признателен за обращение. Отвечу развёрнуто чуть позже, спасибо за терпение.','Спасибо! Предложение интересное — дайте немного времени всё обдумать.','Очень ценю вашу инициативу. Скоро вернусь с конкретным ответом.','Благодарю за информацию! Уточню пару моментов и напишу вам.'],
-    bold:    ['Окей, звучит интересно. Но давай сразу к делу — что конкретно нужно?','Хм, неплохо. Только не тяни — время не резиновое.','Принято. Но учти: на полумеры я не согласен.','Ну наконец-то! Давай детали, разберёмся быстро.','Смело. Мне нравится. Продолжай в том же духе.','Ладно, уговорил. Но условия обсудим отдельно.'],
-    neutral: ['Понял вас. Рассмотрю и сообщу о решении.','Информацию принял. Отвечу по существу позже.','Хорошо, зафиксировал. Вернусь с ответом.','Принято к сведению. Уточню детали и напишу.','Спасибо за сообщение. Дам ответ после проверки.','Ознакомился. Сообщу результат дополнительно.'],
-    short:   ['Принято, отвечу позже.','Ок, разберусь.','Понял. На связи.','Хорошо, договорились.','Спасибо, учту.','Ок, жду деталей.'],
-    casual:  ['О, привет! Да, давай, звучит норм)','Ахах, ну ты даёшь. Ладно, я в деле','Слушай, отличная идея! Обсудим вечером?','Окей-окей, понял тебя. Наберу позже','Ну что ж, попробуем! Расскажи подробнее','Да без проблем, разрулим'],
-    pro:     ['Благодарю за обращение. Подтверждаю получение и предоставлю ответ в установленные сроки.','Ваш запрос принят в работу. Ожидайте обратную связь по результатам рассмотрения.','Рассмотрев ваше сообщение, предлагаю согласовать дальнейшие шаги в рабочем порядке.','Подтверждаю готовность к сотрудничеству. Направлю детальный план отдельным письмом.','Ваше предложение представляет интерес. Прошу уточнить сроки и бюджет проекта.','Принято. Инициирую внутреннее согласование и вернусь с решением.'],
+/* ---------- Демо-fallback ---------- */
+function demoResponses(text,tone,count){
+  const base={
+    polite:['Спасибо за сообщение! Обязательно учту это и вернусь с ответом в ближайшее время.','Благодарю, что написали. Давайте обсудим детали — мне важно понять все нюансы.','Признателен за обращение. Отвечу развёрнуто чуть позже, спасибо за терпение.','Спасибо! Предложение интересное — дайте немного времени всё обдумать.','Очень ценю вашу инициативу. Скоро вернусь с конкретным ответом.','Благодарю за информацию! Уточню пару моментов и напишу вам.'],
+    bold:['Окей, звучит интересно. Но давай сразу к делу — что конкретно нужно?','Хм, неплохо. Только не тяни — время не резиновое.','Принято. Но учти: на полумеры я не согласен.','Ну наконец-то! Давай детали, разберёмся быстро.','Смело. Мне нравится. Продолжай в том же духе.','Ладно, уговорил. Но условия обсудим отдельно.'],
+    neutral:['Понял вас. Рассмотрю и сообщу о решении.','Информацию принял. Отвечу по существу позже.','Хорошо, зафиксировал. Вернусь с ответом.','Принято к сведению. Уточню детали и напишу.','Спасибо за сообщение. Дам ответ после проверки.','Ознакомился. Сообщу результат дополнительно.'],
+    short:['Принято, отвечу позже.','Ок, разберусь.','Понял. На связи.','Хорошо, договорились.','Спасибо, учту.','Ок, жду деталей.'],
+    casual:['О, привет! Да, давай, звучит норм)','Ахах, ну ты даёшь. Ладно, я в деле','Слушай, отличная идея! Обсудим вечером?','Окей-окей, понял тебя. Наберу позже','Ну что ж, попробуем! Расскажи подробнее','Да без проблем, разрулим'],
+    pro:['Благодарю за обращение. Подтверждаю получение и предоставлю ответ в установленные сроки.','Ваш запрос принят в работу. Ожидайте обратную связь по результатам рассмотрения.','Рассмотрев ваше сообщение, предлагаю согласовать дальнейшие шаги в рабочем порядке.','Подтверждаю готовность к сотрудничеству. Направлю детальный план отдельным письмом.','Ваше предложение представляет интерес. Прошу уточнить сроки и бюджет проекта.','Принято. Инициирую внутреннее согласование и вернусь с решением.'],
   };
-  const pool = base[tone] || base.neutral;
-  return Array.from({length:count}, (_,i)=> pool[i % pool.length]);
+  const pool=base[tone]||base.neutral;
+  return Array.from({length:count},(_,i)=>pool[i%pool.length]);
 }
-const apiConfigured = () => !CONFIG.API_URL.includes('YOUR-SUBDOMAIN');
+function demoChat(q){
+  const lq=q.toLowerCase();
+  if(lq.includes('plus')||lq.includes('плюс')) return 'Plus даёт 6 вариантов ответа, безлимитные запросы, все 6 тональностей и голосовой режим. Неделя — 30 Stars, месяц — 100 Stars. Есть бесплатный пробный день!';
+  if(lq.includes('голос')||lq.includes('voice')) return 'Голосовой режим доступен в Plus: откройте вкладку «Голос», нажмите кнопку записи, говорите — после остановки аудио расшифруется и AI сразу предложит ответы.';
+  if(lq.includes('стоим')||lq.includes('цен')||lq.includes('price')||lq.includes('подпис')) return 'Тарифы: неделя — 30 Stars или 0.5 Gram, месяц — 100 Stars или 1.5 Gram. Пробный день — бесплатно, один раз. Оплата через Telegram Stars или TON-кошелёк.';
+  return 'Я могу рассказать о тарифах Plus, тональностях, голосовом режиме и оплате. Sacrate генерирует 3–6 вариантов ответа на любое сообщение — просто вставьте текст на главной вкладке и выберите тон.';
+}
 
-/* ---------- Проверка лимита ---------- */
+/* ---------- Лимиты ---------- */
 function canGenerate(){
-  if (isPlus()) return true;
-  if (state.lastUsageDate !== todayStr()) { state.usageToday = 0; state.lastUsageDate = todayStr(); }
-  if (state.usageToday >= CONFIG.FREE_DAILY_LIMIT) { toast(t('limit_reached'),'error'); openSubModal(); return false; }
+  if(isPlus()) return true;
+  if(state.lastUsageDate!==todayStr()){ state.usageToday=0; state.lastUsageDate=todayStr(); }
+  if(state.usageToday>=CONFIG.FREE_DAILY_LIMIT){ toast(t('limit_reached'),'error'); openSubModal(); return false; }
   return true;
 }
-function consumeUsage(){
-  if (!isPlus()) { state.usageToday++; state.lastUsageDate = todayStr(); }
-  renderSubCard();
-}
+function consumeUsage(){ if(!isPlus()){ state.usageToday++; state.lastUsageDate=todayStr(); } renderSubCard(); }
 
-/* ---------- Skeleton ---------- */
+/* ---------- Skeleton / результаты ---------- */
 function showSkeletons(n){
-  $('#results').hidden = false;
-  $('#resultsList').innerHTML = Array.from({length:n}, () =>
-    `<div class="skeleton"><div class="sk-line short"></div><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line short"></div></div>`
-  ).join('');
+  $('#results').hidden=false;
+  $('#resultsList').innerHTML=Array.from({length:n},()=>`<div class="skeleton"><div class="sk-line short"></div><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line short"></div></div>`).join('');
 }
-
-/* ---------- Рендер результатов ---------- */
 function renderResults(responses){
-  $('#results').hidden = false;
-  $('#resultsList').innerHTML = responses.map((r,i) => `
-    <div class="result-card" style="animation-delay:${i*0.1}s">
+  $('#results').hidden=false;
+  $('#resultsList').innerHTML=responses.map((r,i)=>`
+    <div class="result-card glass" style="animation-delay:${i*.1}s">
       <div class="result-head"><span class="result-num">${i+1}</span></div>
       <div class="result-text">${esc(r)}</div>
       <div class="result-actions">
@@ -965,377 +1165,298 @@ function renderResults(responses){
         <button class="btn btn-primary btn-sm act-send" data-text="${esc(r)}">${icon('icon-send','ic sm')}<span>${t('send_chat')}</span></button>
       </div>
     </div>`).join('');
-  $('#results').scrollIntoView({ behavior:'smooth', block:'start' });
+  $('#results').scrollIntoView({behavior:'smooth',block:'start'});
 }
-$('#resultsList').addEventListener('click', async e => {
-  const copyBtn = e.target.closest('.act-copy');
-  const sendBtn = e.target.closest('.act-send');
-  if (copyBtn) {
-    try { await navigator.clipboard.writeText(copyBtn.dataset.text); toast(t('copied')); }
-    catch { // fallback для старых WebView
-      const ta = document.createElement('textarea'); ta.value = copyBtn.dataset.text;
+$('#resultsList').addEventListener('click',async e=>{
+  const copyBtn=e.target.closest('.act-copy'), sendBtn=e.target.closest('.act-send');
+  if(copyBtn){
+    try{ await navigator.clipboard.writeText(copyBtn.dataset.text); toast(t('copied')); }
+    catch{
+      const ta=document.createElement('textarea'); ta.value=copyBtn.dataset.text;
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast(t('copied')); } catch { toast(t('copy_fail'),'error'); }
+      try{ document.execCommand('copy'); toast(t('copied')); }catch{ toast(t('copy_fail'),'error'); }
       ta.remove();
     }
   }
-  if (sendBtn) {
-    const text = sendBtn.dataset.text;
-    if (inTelegram) {
-      // sendData закрывает Mini App и передаёт данные боту (web_app_data)
-      try { tg.sendData(JSON.stringify({ action:'send_reply', text })); }
-      catch { toast(t('copy_fail'),'error'); }
-    } else {
-      try { await navigator.clipboard.writeText(text); toast(t('sent')); } catch { toast(t('copy_fail'),'error'); }
-    }
+  if(sendBtn){
+    const text=sendBtn.dataset.text;
+    if(inTelegram){ try{ tg.sendData(JSON.stringify({action:'send_reply',text})); }catch{ toast(t('copy_fail'),'error'); } }
+    else{ try{ await navigator.clipboard.writeText(text); toast(t('sent')); }catch{ toast(t('copy_fail'),'error'); } }
   }
 });
-
-/* ---------- История ---------- */
 function pushHistory(entry){
-  state.history.unshift({ id: Date.now().toString(36), timestamp: new Date().toISOString(), ...entry });
-  state.history = state.history.slice(0, CONFIG.HISTORY_MAX);
-  saveState();
+  state.history.unshift({id:Date.now().toString(36),timestamp:new Date().toISOString(),...entry});
+  state.history=state.history.slice(0,CONFIG.HISTORY_MAX); saveState();
 }
-function renderHistory(){
-  const list = $('#historyList');
-  if (!state.history.length) {
-    list.innerHTML = `<div class="empty-state">${icon('icon-clock')}<div>${t('history_empty')}</div></div>`;
-    return;
-  }
-  list.innerHTML = state.history.map(h => `
-    <div class="list-card history-item" data-id="${h.id}" role="button" tabindex="0" aria-label="${t('repeat')}">
-      <div class="history-meta">
-        ${icon(h.type==='voice'?'icon-voice':'icon-text','ic sm')}
-        <span>${esc(t('tones')[h.tone]?.[0] ?? h.tone)}</span>·
-        <span>${new Date(h.timestamp).toLocaleString(state.language==='ru'?'ru-RU':'en-US',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span>
-        ${icon('icon-refresh','ic sm')}
-      </div>
-      <div class="history-input">${esc(h.input)}</div>
-    </div>`).join('');
-}
-$('#historyList').addEventListener('click', e => {
-  const item = e.target.closest('.history-item'); if (!item) return;
-  const h = state.history.find(x => x.id === item.dataset.id); if (!h) return;
-  showView('home'); switchTab('text');
-  $('#msgInput').value = h.input; $('#charCount').textContent = h.input.length;
-  if (!(TONES.find(x=>x.id===h.tone)?.plus && !isPlus())) selectedTone = h.tone;
-  renderTones();
-  if (h.responses?.length) renderResults(h.responses);
-  toast(t('repeat'),'info');
-});
-$('#clearHistory').onclick = () => { state.history = []; saveState(); renderHistory(); toast(t('history_cleared')); };
 
-/* ---------- Генерация (текст) ---------- */
-let generating = false;
-$('#generateBtn').onclick = async () => {
-  const text = $('#msgInput').value.trim();
-  if (!text) { toast(t('empty_input'),'error'); return; }
-  if (generating || !canGenerate()) return;
-  generating = true;
-  const btn = $('#generateBtn');
-  const original = btn.innerHTML;
-  btn.disabled = true;
-  btn.innerHTML = `<span class="spinner"></span><span>${t('generating')}</span>`;
-  const count = isPlus() ? CONFIG.PLUS_VARIANTS : CONFIG.FREE_VARIANTS;
-  showSkeletons(count);
-  haptic('medium');
-  try {
+/* ---------- Генерация ---------- */
+let generating=false;
+$('#generateBtn').onclick=async()=>{
+  const text=$('#msgInput').value.trim();
+  if(!text){ toast(t('empty_input'),'error'); return; }
+  if(generating||!canGenerate()) return;
+  generating=true;
+  const btn=$('#generateBtn'), orig=btn.innerHTML;
+  btn.disabled=true; btn.innerHTML=`<span class="spinner"></span><span>${t('generating')}</span>`;
+  const count=isPlus()?CONFIG.PLUS_VARIANTS:CONFIG.FREE_VARIANTS;
+  showSkeletons(count); haptic('medium');
+  try{
     let responses;
-    if (apiConfigured()) {
-      const data = await api('generate', { text, tone: selectedTone, type:'text' });
-      responses = data.responses;
-    } else {
-      await new Promise(r => setTimeout(r, 1200)); // демо-режим
-      responses = demoResponses(text, selectedTone, count);
-    }
-    consumeUsage();
-    renderResults(responses);
-    pushHistory({ type:'text', input:text, responses, tone:selectedTone });
-  } catch(err) {
-    console.error(err);
-    $('#results').hidden = true;
-    toast(t('gen_error'),'error');
-  } finally {
-    generating = false;
-    btn.disabled = false;
-    btn.innerHTML = original;
-  }
+    if(apiConfigured()){ responses=(await api('generate',{text,tone:selectedTone,type:'text'})).responses; }
+    else{ await new Promise(r=>setTimeout(r,1200)); responses=demoResponses(text,selectedTone,count); }
+    consumeUsage(); renderResults(responses);
+    pushHistory({type:'text',input:text,responses,tone:selectedTone});
+  }catch(err){ console.error(err); $('#results').hidden=true; toast(t('gen_error'),'error'); }
+  finally{ generating=false; btn.disabled=false; btn.innerHTML=orig; }
 };
 
-/* ---------- Голосовой режим ---------- */
-let mediaRecorder = null, audioChunks = [], recInterval = null, recSeconds = 0, recording = false;
-
-$('#recBtn').onclick = async () => {
-  if (!isPlus()) { toast(t('plus_only'),'info'); openSubModal(); return; }
-  if (recording) { stopRecording(); return; }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
-    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
-               : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
-    mediaRecorder = new MediaRecorder(stream, mime ? { mimeType:mime } : undefined);
-    audioChunks = [];
-    mediaRecorder.ondataavailable = e => { if (e.data.size) audioChunks.push(e.data); };
-    mediaRecorder.onstop = async () => {
-      stream.getTracks().forEach(tr => tr.stop());
-      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-      await handleVoiceBlob(blob);
+/* ---------- Голос ---------- */
+let mediaRecorder=null,audioChunks=[],recInterval=null,recSeconds=0,recording=false;
+$('#recBtn').onclick=async()=>{
+  if(!isPlus()){ toast(t('plus_only'),'info'); openSubModal(); return; }
+  if(recording){ stopRecording(); return; }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'';
+    mediaRecorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+    audioChunks=[];
+    mediaRecorder.ondataavailable=e=>{ if(e.data.size) audioChunks.push(e.data); };
+    mediaRecorder.onstop=async()=>{
+      stream.getTracks().forEach(tr=>tr.stop());
+      await handleVoiceBlob(new Blob(audioChunks,{type:mediaRecorder.mimeType||'audio/webm'}));
     };
     mediaRecorder.start(250);
-    recording = true; recSeconds = 0;
+    recording=true; recSeconds=0;
     $('#recBtn').classList.add('recording');
-    $('#recIcon').innerHTML = '<use href="#icon-x"/>';
-    $('#waveform').classList.add('on');
-    $('#recTimer').classList.add('on');
-    $('#recHint').textContent = t('rec_stop');
-    recInterval = setInterval(() => {
+    $('#recIcon').innerHTML='<use href="#icon-x"/>';
+    $('#waveform').classList.add('on'); $('#recTimer').classList.add('on');
+    $('#recHint').textContent=t('rec_stop');
+    recInterval=setInterval(()=>{
       recSeconds++;
-      $('#recTimer').textContent = `${Math.floor(recSeconds/60)}:${String(recSeconds%60).padStart(2,'0')}`;
-      if (recSeconds >= 120) stopRecording(); // максимум 2 минуты
-    }, 1000);
+      $('#recTimer').textContent=`${Math.floor(recSeconds/60)}:${String(recSeconds%60).padStart(2,'0')}`;
+      if(recSeconds>=120) stopRecording();
+    },1000);
     haptic('heavy');
-  } catch(err) {
-    console.error(err);
-    toast(t('mic_denied'),'error');
-  }
+  }catch(err){ console.error(err); toast(t('mic_denied'),'error'); }
 };
 function stopRecording(){
-  if (!recording) return;
-  recording = false;
-  clearInterval(recInterval);
-  try { mediaRecorder.stop(); } catch(e){}
+  if(!recording) return;
+  recording=false; clearInterval(recInterval);
+  try{ mediaRecorder.stop(); }catch(e){}
   $('#recBtn').classList.remove('recording');
-  $('#recIcon').innerHTML = '<use href="#icon-mic"/>';
-  $('#waveform').classList.remove('on');
-  $('#recTimer').classList.remove('on');
-  $('#recHint').textContent = t('rec_hint');
-  haptic();
+  $('#recIcon').innerHTML='<use href="#icon-mic"/>';
+  $('#waveform').classList.remove('on'); $('#recTimer').classList.remove('on');
+  $('#recHint').textContent=t('rec_hint'); haptic();
 }
-function blobToBase64(blob){
-  return new Promise((resolve, reject) => {
-    const fr = new FileReader();
-    fr.onload = () => resolve(fr.result.split(',')[1]);
-    fr.onerror = reject;
-    fr.readAsDataURL(blob);
-  });
-}
+const blobToBase64=blob=>new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result.split(',')[1]); fr.onerror=rej; fr.readAsDataURL(blob); });
 async function handleVoiceBlob(blob){
-  const zone = $('#voiceResult');
-  const audioUrl = URL.createObjectURL(blob);
-  zone.innerHTML = `
-    <audio controls src="${audioUrl}" aria-label="recorded audio"></audio>
+  const zone=$('#voiceResult'), audioUrl=URL.createObjectURL(blob);
+  zone.innerHTML=`<audio controls src="${audioUrl}" aria-label="recorded audio"></audio>
     <div class="transcript-card"><div class="label">${icon('icon-voice','ic sm')}<span>${t('transcribing')}</span></div>
     <div class="skeleton" style="border:none;padding:0;margin:0"><div class="sk-line"></div><div class="sk-line short"></div></div></div>`;
-  try {
+  try{
     let transcript;
-    if (apiConfigured()) {
-      const audioBase64 = await blobToBase64(blob);
-      const data = await api('transcribe', { audioBase64, mimeType: blob.type });
-      transcript = data.text;
-    } else {
-      await new Promise(r => setTimeout(r, 1500));
-      transcript = state.language==='ru' ? '(демо) Привет! Можешь посмотреть документы и дать ответ до вечера?' : '(demo) Hey! Can you review the docs and reply by tonight?';
-    }
-    zone.innerHTML = `
-      <audio controls src="${audioUrl}" aria-label="recorded audio"></audio>
+    if(apiConfigured()){ transcript=(await api('transcribe',{audioBase64:await blobToBase64(blob),mimeType:blob.type})).text; }
+    else{ await new Promise(r=>setTimeout(r,1500)); transcript=state.language==='ru'?'(демо) Привет! Можешь посмотреть документы и дать ответ до вечера?':'(demo) Hey! Can you review the docs and reply by tonight?'; }
+    zone.innerHTML=`<audio controls src="${audioUrl}" aria-label="recorded audio"></audio>
       <div class="transcript-card"><div class="label">${icon('icon-summarize','ic sm')}<span>${t('transcript')}</span></div>${esc(transcript)}</div>`;
-    // автогенерация ответов на расшифровку
-    if (!canGenerate()) return;
-    const count = isPlus() ? CONFIG.PLUS_VARIANTS : CONFIG.FREE_VARIANTS;
+    if(!canGenerate()) return;
+    const count=isPlus()?CONFIG.PLUS_VARIANTS:CONFIG.FREE_VARIANTS;
     showSkeletons(count);
     let responses;
-    if (apiConfigured()) {
-      const data = await api('generate', { text: transcript, tone: selectedTone, type:'voice' });
-      responses = data.responses;
-    } else {
-      await new Promise(r => setTimeout(r, 1000));
-      responses = demoResponses(transcript, selectedTone, count);
-    }
-    consumeUsage();
-    renderResults(responses);
-    pushHistory({ type:'voice', input: transcript, responses, tone: selectedTone });
-  } catch(err) {
-    console.error(err);
-    toast(t('gen_error'),'error');
-  }
+    if(apiConfigured()){ responses=(await api('generate',{text:transcript,tone:selectedTone,type:'voice'})).responses; }
+    else{ await new Promise(r=>setTimeout(r,1000)); responses=demoResponses(transcript,selectedTone,count); }
+    consumeUsage(); renderResults(responses);
+    pushHistory({type:'voice',input:transcript,responses,tone:selectedTone});
+  }catch(err){ console.error(err); toast(t('gen_error'),'error'); }
 }
 
-/* ---------- Модалка подписки ---------- */
-const PAY_OPTIONS = [
-  { id:'stars_week',  nameKey:'week',      price:'30',  currency:'star', method:'stars', period:'week',  amount:30 },
-  { id:'stars_month', nameKey:'month',     price:'100', currency:'star', method:'stars', period:'month', amount:100, popular:true },
-  { id:'ton_week',    nameKey:'week_ton',  price:'0.5', currency:'gram', method:'ton',   period:'week',  amount:'0.5' },
-  { id:'ton_month',   nameKey:'month_ton', price:'1.5', currency:'gram', method:'ton',   period:'month', amount:'1.5' },
-  { id:'trial',       nameKey:'trial',     price:null,  currency:'gift', method:'trial', period:'day',   amount:0 },
-];
-let selectedPay = 'stars_month';
+/* ============================================================
+   AI ASSISTANT — action:'chat' (BOT2_KEY на сервере)
+   ============================================================ */
+let chatBusy=false;
+function renderChat(){
+  const list=$('#chatList');
+  if(!state.chatHistory.length){
+    list.innerHTML=`<div class="chat-empty">${icon('icon-sparkles')}<div>${t('chat_empty')}</div>
+      <div class="chat-suggest">${t('suggest').map(s=>`<button data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+    return;
+  }
+  list.innerHTML=state.chatHistory.map(m=>m.role==='user'
+    ? `<div class="chat-msg user">${esc(m.content)}</div>`
+    : `<div class="chat-msg bot"><div class="msg-head">${icon('icon-sparkles','ic xs')}<span>${t('assistant')}</span></div>${esc(m.content)}</div>`
+  ).join('');
+  list.scrollTop=list.scrollHeight;
+}
+$('#chatList').addEventListener('click',e=>{
+  const s=e.target.closest('[data-suggest]'); if(!s) return;
+  $('#chatInput').value=s.dataset.suggest; sendChat();
+});
+async function sendChat(){
+  const input=$('#chatInput'), text=input.value.trim();
+  if(!text||chatBusy) return;
+  chatBusy=true; input.value=''; haptic();
+  state.chatHistory.push({role:'user',content:text,timestamp:new Date().toISOString()});
+  state.chatHistory=state.chatHistory.slice(-CONFIG.CHAT_MAX);
+  renderChat(); saveState();
+  // индикатор печати
+  const typing=document.createElement('div');
+  typing.className='chat-msg bot'; typing.innerHTML='<span class="chat-typing"><i></i><i></i><i></i></span>';
+  $('#chatList').appendChild(typing); $('#chatList').scrollTop=$('#chatList').scrollHeight;
+  try{
+    let reply;
+    if(apiConfigured()){
+      const messages=state.chatHistory.slice(-12).map(({role,content})=>({role,content}));
+      reply=(await api('chat',{messages})).reply;
+    }else{ await new Promise(r=>setTimeout(r,900)); reply=demoChat(text); }
+    state.chatHistory.push({role:'assistant',content:reply,timestamp:new Date().toISOString()});
+    saveState();
+  }catch(err){ console.error(err); toast(t('chat_error'),'error'); }
+  finally{ typing.remove(); chatBusy=false; renderChat(); }
+}
+$('#chatSend').onclick=sendChat;
+$('#chatInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); sendChat(); } });
 
+/* ---------- Модалка подписки ---------- */
+const PAY_OPTIONS=[
+  {id:'stars_week',nameKey:'week',price:'30',currency:'star',method:'stars',period:'week',amount:30},
+  {id:'stars_month',nameKey:'month',price:'100',currency:'star',method:'stars',period:'month',amount:100,popular:true},
+  {id:'ton_week',nameKey:'week_ton',price:'0.5',currency:'gram',method:'ton',period:'week',amount:'0.5'},
+  {id:'ton_month',nameKey:'month_ton',price:'1.5',currency:'gram',method:'ton',period:'month',amount:'1.5'},
+  {id:'trial',nameKey:'trial',price:null,currency:'gift',method:'trial',period:'day',amount:0},
+];
+let selectedPay='stars_month';
 function renderPayOptions(){
-  $('#payOptions').innerHTML = PAY_OPTIONS.map(o => {
-    const curIcon = o.currency==='star' ? `<svg width="24" height="24" aria-hidden="true"><use href="#currency-star"/></svg>`
-                  : o.currency==='gram' ? `<svg width="24" height="24" aria-hidden="true"><use href="#currency-gram"/></svg>`
-                  : icon('icon-gift');
-    const priceHtml = o.price === null
-      ? `<span style="color:var(--success)">${t('free_price')}</span>`
-      : `${o.price} ${o.currency==='star'?'Stars':'Gram'} ${o.currency==='star'
-          ? '<svg width="14" height="14" aria-hidden="true"><use href="#currency-star"/></svg>'
-          : '<svg width="14" height="14" aria-hidden="true"><use href="#currency-gram"/></svg>'}`;
-    const disabled = o.method==='trial' && state.trialUsed;
+  $('#payOptions').innerHTML=PAY_OPTIONS.map(o=>{
+    const cur=o.currency==='star'?`<svg width="24" height="24" aria-hidden="true"><use href="#currency-star"/></svg>`
+             :o.currency==='gram'?`<svg width="24" height="24" aria-hidden="true"><use href="#currency-gram"/></svg>`:icon('icon-gift');
+    const priceHtml=o.price===null?`<span style="color:var(--success)">${t('free_price')}</span>`
+      :`${o.price} ${o.currency==='star'?'Stars':'Gram'} <svg width="14" height="14" aria-hidden="true"><use href="#currency-${o.currency}"/></svg>`;
+    const disabled=o.method==='trial'&&state.trialUsed;
     return `<button class="pay-option ${selectedPay===o.id?'selected':''}" data-pay="${o.id}" ${disabled?'disabled style="opacity:.45"':''} aria-pressed="${selectedPay===o.id}">
       ${o.popular?`<span class="popular-tag">${t('popular')}</span>`:''}
-      <span class="pay-icon">${curIcon}</span>
-      <span class="pay-info">
-        <div class="pay-name">${t(o.nameKey)}</div>
-        <div class="pay-price">${priceHtml}${disabled?' · '+t('used_m'):''}</div>
-      </span>
-      ${icon('icon-arrow-right','ic sm')}
-    </button>`;
+      <span class="pay-icon">${cur}</span>
+      <span class="pay-info"><div class="pay-name">${t(o.nameKey)}</div>
+      <div class="pay-price">${priceHtml}${disabled?' · '+t('used_m'):''}</div></span>
+      ${icon('icon-arrow-right','ic sm')}</button>`;
   }).join('');
 }
 function openSubModal(){ renderPayOptions(); $('#subModal').classList.add('on'); haptic(); }
 function closeSubModal(){ $('#subModal').classList.remove('on'); }
-$('#upgradeBtn').onclick = openSubModal;
-$('#profileUpgrade').onclick = openSubModal;
-$('#subModalClose').onclick = closeSubModal;
-$('#payCancel').onclick = closeSubModal;
-$('#subModal').addEventListener('click', e => { if (e.target === $('#subModal')) closeSubModal(); });
-$('#payOptions').addEventListener('click', e => {
-  const opt = e.target.closest('.pay-option'); if (!opt || opt.disabled) return;
-  selectedPay = opt.dataset.pay; haptic(); renderPayOptions();
+$('#upgradeBtn').onclick=openSubModal;
+$('#profileUpgrade').onclick=openSubModal;
+$('#subModalClose').onclick=closeSubModal;
+$('#payCancel').onclick=closeSubModal;
+$('#subModal').addEventListener('click',e=>{ if(e.target===$('#subModal')) closeSubModal(); });
+$('#payOptions').addEventListener('click',e=>{
+  const opt=e.target.closest('.pay-option'); if(!opt||opt.disabled) return;
+  selectedPay=opt.dataset.pay; haptic(); renderPayOptions();
 });
 
-/* ---------- Оплата ---------- */
-let tonUI = null;
+/* ---------- Оплата (логика без изменений) ---------- */
+let tonUI=null;
 function getTonUI(){
-  if (tonUI) return tonUI;
-  if (!window.TON_CONNECT_UI) return null;
-  try {
-    tonUI = new TON_CONNECT_UI.TonConnectUI({
-      manifestUrl: CONFIG.TON_MANIFEST,
-      buttonRootId: null,
-      uiPreferences: { theme: 'DARK' },
-    });
-  } catch(e){ console.error('TON Connect init:', e); return null; }
+  if(tonUI) return tonUI;
+  if(!window.TON_CONNECT_UI) return null;
+  try{
+    tonUI=new TON_CONNECT_UI.TonConnectUI({manifestUrl:CONFIG.TON_MANIFEST,buttonRootId:null,uiPreferences:{theme:'DARK'}});
+  }catch(e){ console.error('TON Connect init:',e); return null; }
   return tonUI;
 }
-
 function activatePlus(days){
-  const end = new Date(); end.setDate(end.getDate() + days);
-  state.plan = 'plus';
-  state.subscriptionEnd = end.toISOString();
-  saveState(); renderSubCard();
-  toast(t('pay_success'));
-  closeSubModal();
+  const end=new Date(); end.setDate(end.getDate()+days);
+  state.plan='plus'; state.subscriptionEnd=end.toISOString();
+  saveState(); renderSubCard(); toast(t('pay_success')); closeSubModal();
 }
-
-$('#payConfirm').onclick = async () => {
-  const opt = PAY_OPTIONS.find(o => o.id === selectedPay); if (!opt) return;
-  const btn = $('#payConfirm'); const orig = btn.innerHTML;
-  btn.disabled = true; btn.innerHTML = `<span class="spinner"></span>`;
-  try {
-    /* --- Пробный день --- */
-    if (opt.method === 'trial') {
-      if (state.trialUsed) { toast(t('trial_used'),'error'); return; }
-      if (apiConfigured()) await api('activate_trial', {});
-      state.trialUsed = true;
-      activatePlus(1);
-      toast(t('trial_activated'));
-      return;
+$('#payConfirm').onclick=async()=>{
+  const opt=PAY_OPTIONS.find(o=>o.id===selectedPay); if(!opt) return;
+  const btn=$('#payConfirm'), orig=btn.innerHTML;
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span>';
+  try{
+    if(opt.method==='trial'){
+      if(state.trialUsed){ toast(t('trial_used'),'error'); return; }
+      if(apiConfigured()) await api('activate_trial',{});
+      state.trialUsed=true; activatePlus(1); toast(t('trial_activated')); return;
     }
-    /* --- Telegram Stars --- */
-    if (opt.method === 'stars') {
-      if (!apiConfigured() || !inTelegram) { toast(t('invoice_error'),'info'); return; }
-      const data = await api('create_invoice', { period: opt.period, amount: opt.amount });
-      // openInvoice доступен с Bot API 8.0; callback сообщает статус
-      tg.openInvoice(data.invoiceLink, status => {
-        if (status === 'paid') { activatePlus(opt.period==='week'?7:30); }
-        else if (status === 'failed') toast(t('invoice_error'),'error');
+    if(opt.method==='stars'){
+      if(!apiConfigured()||!inTelegram){ toast(t('invoice_error'),'info'); return; }
+      const data=await api('create_invoice',{period:opt.period,amount:opt.amount});
+      tg.openInvoice(data.invoiceLink,status=>{
+        if(status==='paid') activatePlus(opt.period==='week'?7:30);
+        else if(status==='failed') toast(t('invoice_error'),'error');
       });
       return;
     }
-    /* --- TON / Gram --- */
-    if (opt.method === 'ton') {
-      const ui = getTonUI();
-      if (!ui) { toast(t('wallet_connect'),'info'); return; }
-      if (!ui.connected) { await ui.openModal(); }
-      if (!ui.connected) { toast(t('wallet_connect'),'info'); return; }
-      if (!apiConfigured()) { toast(t('invoice_error'),'info'); return; }
-      // сервер возвращает адрес получателя и комментарий для сверки платежа
-      const data = await api('create_ton_payment', { period: opt.period, amount: opt.amount });
-      const tx = {
-        validUntil: Math.floor(Date.now()/1000) + 300,
-        messages: [{
-          address: data.receiver,                              // адрес кошелька проекта
-          amount: String(Math.round(parseFloat(opt.amount) * 1e9)), // nanoGram
-          payload: data.payload || undefined,                    // BOC с комментарием (опционально)
-        }],
-      };
-      await ui.sendTransaction(tx);
-      // сервер подтверждает платёж по комментарию; клиент опрашивает статус
-      let confirmed = false;
-      for (let i = 0; i < 10 && !confirmed; i++) {
-        await new Promise(r => setTimeout(r, 3000));
-        try { const st = await api('check_ton_payment', { paymentId: data.paymentId }); confirmed = st.paid; } catch(e){}
+    if(opt.method==='ton'){
+      const ui=getTonUI();
+      if(!ui){ toast(t('wallet_connect'),'info'); return; }
+      if(!ui.connected) await ui.openModal();
+      if(!ui.connected){ toast(t('wallet_connect'),'info'); return; }
+      if(!apiConfigured()){ toast(t('invoice_error'),'info'); return; }
+      const data=await api('create_ton_payment',{period:opt.period,amount:opt.amount});
+      await ui.sendTransaction({
+        validUntil:Math.floor(Date.now()/1000)+300,
+        messages:[{address:data.receiver,amount:String(Math.round(parseFloat(opt.amount)*1e9)),payload:data.payload||undefined}],
+      });
+      let confirmed=false;
+      for(let i=0;i<10&&!confirmed;i++){
+        await new Promise(r=>setTimeout(r,3000));
+        try{ confirmed=(await api('check_ton_payment',{paymentId:data.paymentId})).paid; }catch(e){}
       }
-      if (confirmed) activatePlus(opt.period==='week'?7:30);
+      if(confirmed) activatePlus(opt.period==='week'?7:30);
       else toast(t('invoice_error'),'info');
     }
-  } catch(err) {
-    console.error(err);
-    toast(t('invoice_error'),'error');
-  } finally {
-    btn.disabled = false; btn.innerHTML = orig;
-  }
+  }catch(err){ console.error(err); toast(t('invoice_error'),'error'); }
+  finally{ btn.disabled=false; btn.innerHTML=orig; }
 };
 
 /* ---------- Профиль ---------- */
 function renderProfile(){
-  const u = tg?.initDataUnsafe?.user;
-  $('#profId').textContent = state.userId;
-  $('#profName').textContent = u ? [u.first_name, u.last_name].filter(Boolean).join(' ') : 'Guest';
-  $('#profPlan').textContent = isPlus() ? 'Plus' : 'Free';
-  $('#profUntil').textContent = state.subscriptionEnd
-    ? new Date(state.subscriptionEnd).toLocaleDateString(state.language==='ru'?'ru-RU':'en-US') : '—';
-  $('#profUsage').textContent = state.usageToday;
-  $('#profTrial').textContent = state.trialUsed ? t('used_m') : t('available');
+  const u=tg?.initDataUnsafe?.user;
+  $('#profId').textContent=state.userId;
+  $('#profName').textContent=u?[u.first_name,u.last_name].filter(Boolean).join(' '):'Guest';
+  $('#profPlan').textContent=isPlus()?'Plus':'Free';
+  $('#profUntil').textContent=state.subscriptionEnd?new Date(state.subscriptionEnd).toLocaleDateString(state.language==='ru'?'ru-RU':'en-US'):'—';
+  $('#profUsage').textContent=state.usageToday;
+  $('#profTrial').textContent=state.trialUsed?t('used_m'):t('available');
 }
 
-/* ---------- Настройки ---------- */
+/* ---------- Настройки / язык ---------- */
 function applyLanguage(){
-  document.documentElement.lang = state.language;
-  $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (I18N[state.language][k]) el.innerHTML = I18N[state.language][k]; });
-  $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (I18N[state.language][k]) el.placeholder = I18N[state.language][k]; });
-  $$('#langSeg button').forEach(b => b.classList.toggle('active', b.dataset.lang === state.language));
-  renderSubCard(); renderPayOptions();
+  document.documentElement.lang=state.language;
+  $$('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(I18N[state.language][k]) el.innerHTML=I18N[state.language][k]; });
+  $$('[data-i18n-ph]').forEach(el=>{ const k=el.dataset.i18nPh; if(I18N[state.language][k]) el.placeholder=I18N[state.language][k]; });
+  $$('#langSeg button').forEach(b=>b.classList.toggle('active',b.dataset.lang===state.language));
+  renderSubCard(); renderPayOptions(); renderCrumbs(); renderChat();
+  if(currentView==='features') renderFeatures();
+  if(currentView==='faq') renderFaq();
 }
-$('#langSeg').addEventListener('click', e => {
-  const b = e.target.closest('button[data-lang]'); if (!b) return;
-  state.language = b.dataset.lang; saveState(); applyLanguage(); haptic();
+$('#langSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-lang]'); if(!b) return;
+  state.language=b.dataset.lang; saveState(); applyLanguage(); haptic();
 });
-function bindSwitch(id, key){
-  const el = $(id);
-  el.classList.toggle('on', !!state[key]);
-  el.setAttribute('aria-checked', !!state[key]);
-  el.onclick = () => {
-    state[key] = !state[key];
-    el.classList.toggle('on', state[key]);
-    el.setAttribute('aria-checked', state[key]);
-    saveState(); haptic();
-  };
+function bindSwitch(id,key){
+  const el=$(id);
+  el.classList.toggle('on',!!state[key]); el.setAttribute('aria-checked',!!state[key]);
+  el.onclick=()=>{ state[key]=!state[key]; el.classList.toggle('on',state[key]); el.setAttribute('aria-checked',state[key]); saveState(); haptic(); };
 }
 bindSwitch('#notifSwitch','notifications');
 bindSwitch('#hapticSwitch','haptic');
 
-/* ---------- Клавиатура: Escape закрывает модалки ---------- */
-addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeSubModal(); closeDrawer(); }
+/* ---------- Contact: открытие в Telegram ---------- */
+$('#contactLink').addEventListener('click',e=>{
+  if(inTelegram&&tg.openTelegramLink){ e.preventDefault(); tg.openTelegramLink('https://t.me/sacrifixzapp'); }
 });
 
-/* ---------- Инициализация ---------- */
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSubModal(); closeDrawer(); } });
+
+/* ---------- Init ---------- */
+initPhotos();
+renderAvatar();
 applyLanguage();
-renderSubCard();
-renderPayOptions();
-console.log('%cSacrate Mini App ready', 'color:#6366f1;font-weight:bold');
+renderChat();
+runSplash();
+console.log('%cSacrate Premium ready','color:#d4af37;font-weight:bold');
 </script>
 </body>
 </html>
